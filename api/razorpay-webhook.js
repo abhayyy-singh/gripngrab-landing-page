@@ -50,9 +50,13 @@ module.exports = async function handler(req, res) {
      receives every payment of that account (Sunday HIIT + the rest) — so a valid
      signature under either secret is accepted. Rejecting by `notes.class` alone made
      non-HIIT payments fail with 400, which gets the webhook auto-disabled by Razorpay. */
-  if (secrets.length && signature) {
-    const valid = secrets.some(secret =>
-      crypto.createHmac('sha256', secret).update(rawBody).digest('hex') === signature);
+  if (secrets.length) {
+    // A missing signature header is rejected too: Razorpay always signs, so only forged calls omit it.
+    const valid = typeof signature === 'string' && secrets.some(secret => {
+      const expected = crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
+      return signature.length === expected.length &&
+        crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
+    });
     if (!valid) {
       console.error('[webhook] Invalid signature', { isSundayHiit, secretsPresent: secrets.length });
       return res.status(400).json({ error: 'Invalid signature' });
