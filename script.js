@@ -1362,7 +1362,7 @@ document.addEventListener('keydown', (e) => {
    Triggered by: data-harish-trigger
    Flow: Availability check → form (Name/Email/Phone/DOB) → Razorpay
          → email (user + admin) → sheets
-   Plan: ₹15,000/month — no GST for now
+   Plan: ₹18,000/month — inclusive of 18% GST
    ============================================================================ */
 
 (function () {
@@ -1371,7 +1371,7 @@ document.addEventListener('keydown', (e) => {
   const HARISH_PLAN = {
     id:    'harish-monthly',
     label: 'Train with Harish — 1 Month',
-    price: 15000,
+    price: 18000, // GST inclusive
   };
 
   let modalEl = null;
@@ -1448,7 +1448,7 @@ document.addEventListener('keydown', (e) => {
           <span class="hm-err" id="hmDobErr"></span>
         </div>
         <button type="submit" class="hm-submit" id="hmSubmit">
-          <span class="hm-btn-text">Pay ₹15,000 &amp; Join Program</span>
+          <span class="hm-btn-text">Pay ₹18,000 &amp; Join Program</span>
           <span class="hm-btn-loader" style="display:none;">
             <svg class="hm-spinner" viewBox="0 0 50 50">
               <circle cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
