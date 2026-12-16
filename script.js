@@ -61,11 +61,12 @@ const TIME_SLOTS = {
 };
 
 /* ── Membership plans ── */
+/* Prices below are final, all taxes included — nothing is added on top at payment time. */
 const MEMBERSHIP_PLANS = [
-  { id: 'monthly',    label: 'Monthly',     price: 8000,  period: '/month',    badge: 'Most Flexible', save: '' },
-  { id: 'quarterly',  label: 'Quarterly',   price: 21000, period: '/3 months', badge: 'Great Value',   save: 'Save ₹3,000' },
-  { id: 'halfyearly', label: 'Half Yearly', price: 36000, period: '/6 months', badge: 'Most Popular',  save: 'Save ₹12,000' },
-  { id: 'yearly',     label: 'Yearly',      price: 60000, period: '/year',     badge: 'Best Deal',     save: 'Save ₹36,000' },
+  { id: 'monthly',    label: 'Monthly',     price: 12000, period: '/month',    badge: 'Most Flexible', save: '' },
+  { id: 'quarterly',  label: 'Quarterly',   price: 26000, period: '/3 months', badge: 'Great Value',   save: 'Save ₹10,000' },
+  { id: 'halfyearly', label: 'Half Yearly', price: 44000, period: '/6 months', badge: 'Most Popular',  save: 'Save ₹28,000' },
+  { id: 'yearly',     label: 'Yearly',      price: 72000, period: '/year',     badge: 'Best Deal',     save: 'Save ₹72,000' },
 ];
 
 /* ── Google Sheets CRM webhook ── */
@@ -413,7 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="mm-plan__period">${p.period}</span>
         </div>
         ${p.save ? `<div class="mm-plan__save">${p.save}</div>` : '<div class="mm-plan__save">&nbsp;</div>'}
-        <div class="mm-plan__gst">+ 18% GST</div>
+        <div class="mm-plan__gst">Inclusive of all taxes</div>
       </div>
     `).join('');
 
@@ -681,7 +682,7 @@ document.addEventListener('DOMContentLoaded', () => {
     state.selectedPlan = MEMBERSHIP_PLANS.find((p) => p.id === planEl.dataset.planId);
     clearErr('mmPlanErr');
     if (state.selectedPlan) {
-      const total = state.selectedPlan.price + Math.round(state.selectedPlan.price * 0.18);
+      const total = state.selectedPlan.price; // price is already all-inclusive
       submitBtn.querySelector('.mm-btn-text').textContent =
         `Pay ₹${total.toLocaleString('en-IN')} & Join Now`;
     }
@@ -724,8 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
       center: state.selectedCenter,
       plan:   state.selectedPlan,
     };
-    const gst   = Math.round(payload.plan.price * 0.18);
-    const total = payload.plan.price + gst;
+    const total = payload.plan.price; // price is already all-inclusive, nothing added here
 
     state.isSubmitting = true;
     setLoading(true);
@@ -865,7 +865,7 @@ function processPayment(options) {
     description: options.description,
     prefill:     { name: options.name, email: options.email, contact: options.phone },
     notes:       options.notes || {},
-    theme:       { color: '#ff6b6b' },
+    theme: { color: '#111111' },
     handler:     (response) => options.onSuccess(response.razorpay_payment_id),
     modal:       { ondismiss: () => options.onDismiss() },
   });
@@ -1362,7 +1362,7 @@ document.addEventListener('keydown', (e) => {
    Triggered by: data-harish-trigger
    Flow: Availability check → form (Name/Email/Phone/DOB) → Razorpay
          → email (user + admin) → sheets
-   Plan: ₹15,000/month — no GST for now
+   Plan: ₹1,50,000/year + 18% GST (= ₹1,77,000 actually charged)
    ============================================================================ */
 
 (function () {
@@ -1370,8 +1370,8 @@ document.addEventListener('keydown', (e) => {
 
   const HARISH_PLAN = {
     id:    'harish-monthly',
-    label: 'Train with Harish — 1 Month',
-    price: 15000,
+    label: 'Train with Harish — 1 Year',
+    price: 150000,
   };
 
   let modalEl = null;
@@ -1448,7 +1448,7 @@ document.addEventListener('keydown', (e) => {
           <span class="hm-err" id="hmDobErr"></span>
         </div>
         <button type="submit" class="hm-submit" id="hmSubmit">
-          <span class="hm-btn-text">Pay ₹15,000 &amp; Join Program</span>
+          <span class="hm-btn-text">Pay ₹1,77,000 &amp; Join Program</span>
           <span class="hm-btn-loader" style="display:none;">
             <svg class="hm-spinner" viewBox="0 0 50 50">
               <circle cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
@@ -1607,7 +1607,8 @@ document.addEventListener('keydown', (e) => {
     const email = document.getElementById('hmEmail').value.trim();
     const phone = document.getElementById('hmPhone').value.trim();
     const dob   = document.getElementById('hmDob').value;
-    const total = HARISH_PLAN.price;
+    const gst   = Math.round(HARISH_PLAN.price * 0.18);
+    const total = HARISH_PLAN.price + gst; // ₹1,50,000 + 18% GST = ₹1,77,000
 
     setLoading(true);
 
@@ -1615,12 +1616,12 @@ document.addEventListener('keydown', (e) => {
       amount:      total,
       amountPaise: total * 100,
       name, email, phone,
-      description: 'Train with Harish — 1 Month Program',
-      notes:       { plan: 'harish-monthly', planLabel: 'Train with Harish — Monthly', center: 'Grip&Grab Saket', customerName: name, dob: dob || '' },
+      description: 'Train with Harish — 1 Year Program',
+      notes:       { plan: 'harish-monthly', planLabel: 'Train with Harish — 1 Year', center: 'Grip&Grab Saket', customerName: name, dob: dob || '' },
 
       onSuccess: async (txId) => {
         /* Firestore enrollment save — must happen first, idempotent via paymentId */
-        window.GNG && window.GNG.saveEnrollment({ name, email, phone, dob, center: 'Grip&Grab Saket', plan: 'harish-monthly', planLabel: 'Train with Harish — Monthly', amount: total, paymentId: txId });
+        window.GNG && window.GNG.saveEnrollment({ name, email, phone, dob, center: 'Grip&Grab Saket', plan: 'harish-monthly', planLabel: 'Train with Harish — 1 Year', amount: total, paymentId: txId });
         /* Email handled by Razorpay webhook (server-to-server, reliable) */
 
         /* Sheets */

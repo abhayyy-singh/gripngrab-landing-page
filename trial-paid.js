@@ -22,7 +22,7 @@
       name:        'Grip&Grab',
       description: 'Trial Class Booking',
       image:       '',
-      theme:       { color: '#ff6b6b' },
+      theme: { color: '#111111' },
     },
     sheets: {
       url: 'https://script.google.com/macros/s/AKfycbyZHDnLUtQtCL5rkP8VCS4qvfv0lNP5uto-DEWvhVcIu3T1ndd-XSmk6ZP6RgUJPmbIuQ/exec',

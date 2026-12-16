@@ -43,13 +43,14 @@ module.exports = async function handler(req, res) {
 
   /* ── Build readable plan label ── */
   const planLabels = {
-    monthly:    'Monthly — ₹8,000 + GST',
-    quarterly:  'Quarterly — ₹21,000 + GST',
-    halfyearly: 'Half Yearly — ₹36,000 + GST',
-    yearly:     'Yearly — ₹60,000 + GST',
+    monthly:    'Monthly — ₹12,000 (Inclusive of all taxes)',
+    quarterly:  'Quarterly — ₹26,000 (Inclusive of all taxes)',
+    halfyearly: 'Half Yearly — ₹44,000 (Inclusive of all taxes)',
+    yearly:     'Yearly — ₹72,000 (Inclusive of all taxes)',
     trial:      'Trial Class — ₹2,000',
     'kids-monthly':    'Kids Monthly — ₹6,000 (Inclusive of GST)',
-    'harish-monthly':  'Train with Haristhenics — 1 Month Program',
+    'harish-monthly':  'Train with Haristhenics — 1 Year Program',
+    'harish-day':      'Train for a Day with Haristhenics — ₹2,000',
     'day-pass':        'Day Pass — ₹1,000',
   };
   const planLabel = planLabels[plan] ?? plan;
@@ -103,16 +104,16 @@ module.exports = async function handler(req, res) {
     html: `<div style="font-family:'Segoe UI',sans-serif;background:#f4f7fa;padding:40px 20px;">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
 <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
-  <tr><td style="background:linear-gradient(135deg,#ff6b6b 0%,#f7d794 100%);padding:40px 30px;text-align:center;">
-    <h1 style="color:#000;margin:0;font-size:28px;font-weight:700;">Grip&amp;Grab</h1>
-    <p style="color:rgba(0,0,0,0.6);margin:8px 0 0;font-size:15px;font-weight:500;">Train with Haristhenics — Registration Confirmed</p>
+  <tr><td style="background:#111111;padding:40px 30px;text-align:center;">
+    <h1 style="color:#ffffff;margin:0;font-size:28px;font-weight:700;">Grip&amp;Grab</h1>
+    <p style="color:rgba(255,255,255,0.75);margin:8px 0 0;font-size:15px;font-weight:500;">Train with Haristhenics — Registration Confirmed</p>
   </td></tr>
   <tr><td style="padding:40px 40px 20px;">
     <h2 style="color:#1a1a1a;margin:0;font-size:22px;">Hi ${name.split(' ')[0]},</h2>
     <p style="color:#666;margin:15px 0 0;font-size:15px;line-height:1.7;">Your personalized training program at <strong>Grip&amp;Grab</strong> is confirmed. Harish will personally reach out to you to discuss your schedule and goals.</p>
   </td></tr>
   <tr><td style="padding:0 40px 30px;">
-    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f9fc;border-radius:12px;border-left:4px solid #ff6b6b;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f9fc;border-radius:12px;border-left:4px solid #111111;">
       <tr><td style="padding:20px 25px;color:#6b7280;font-size:14px;font-weight:600;">👤 Name</td><td style="padding:20px 25px;color:#1f2937;">${name}</td></tr>
       <tr><td style="padding:20px 25px;color:#6b7280;font-size:14px;font-weight:600;border-top:1px solid #e5e7eb;">📧 Email</td><td style="padding:20px 25px;color:#1f2937;border-top:1px solid #e5e7eb;">${email}</td></tr>
       <tr><td style="padding:20px 25px;color:#6b7280;font-size:14px;font-weight:600;border-top:1px solid #e5e7eb;">📱 Phone</td><td style="padding:20px 25px;color:#1f2937;border-top:1px solid #e5e7eb;">${phone}</td></tr>
@@ -122,7 +123,7 @@ module.exports = async function handler(req, res) {
     </table>
   </td></tr>
   <tr><td style="padding:20px 40px 28px;background:#f8f9fc;border-top:1px solid #e5e7eb;text-align:center;">
-    <p style="margin:0;color:#9ca3af;font-size:12px;">Want help? Mail us at <a href="mailto:haristhenics06@gmail.com" style="color:#ff6b6b;text-decoration:none;">haristhenics06@gmail.com</a></p>
+    <p style="margin:0;color:#9ca3af;font-size:12px;">Want help? Mail us at <a href="mailto:haristhenics06@gmail.com" style="color:#111111;text-decoration:none;">haristhenics06@gmail.com</a></p>
   </td></tr>
 </table>
 </td></tr></table></div>`,
@@ -311,13 +312,13 @@ module.exports = async function handler(req, res) {
             <table cellspacing="0" cellpadding="0" style="margin:0 auto;">
               <tr>
                 <td style="padding-right:12px;">
-                  <a href="tel:+917827373852"
+                  <a href="tel:+918076911812"
                      style="display:inline-block;background:#0a0a0a;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:13px 28px;border-radius:8px;letter-spacing:0.2px;">
                     📞 Call Us
                   </a>
                 </td>
                 <td>
-                  <a href="https://wa.me/917827373852"
+                  <a href="https://wa.me/918076911812"
                      style="display:inline-block;background:#25d366;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:13px 28px;border-radius:8px;letter-spacing:0.2px;">
                     💬 WhatsApp
                   </a>
@@ -362,7 +363,7 @@ module.exports = async function handler(req, res) {
     <tr><td style="padding:8px 0;color:#aaa;">Email</td><td style="padding:8px 0;">${email}</td></tr>
     <tr><td style="padding:8px 0;color:#aaa;">Phone</td><td style="padding:8px 0;">${phone}</td></tr>
     <tr><td style="padding:8px 0;color:#aaa;">DOB</td><td style="padding:8px 0;">${dob ?? '—'}</td></tr>
-    <tr><td style="padding:8px 0;color:#aaa;">Plan</td><td style="padding:8px 0;color:#f7d794;font-weight:bold;">${planLabel}</td></tr>
+    <tr><td style="padding:8px 0;color:#aaa;">Plan</td><td style="padding:8px 0;color:#111111;font-weight:bold;">${planLabel}</td></tr>
     <tr><td style="padding:8px 0;color:#aaa;">Amount</td><td style="padding:8px 0;">₹${(amount / 100).toLocaleString('en-IN')}</td></tr>
     <tr><td style="padding:8px 0;color:#aaa;">Payment ID</td><td style="padding:8px 0;font-size:12px;">${paymentId}</td></tr>
     <tr><td style="padding:8px 0;color:#aaa;">Order ID</td><td style="padding:8px 0;font-size:12px;">${orderId ?? '—'}</td></tr>
