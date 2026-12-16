@@ -259,9 +259,9 @@ function buildSundayUserEmail(name) {
   return `<div style="font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#f4f7fa;padding:40px 20px;">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
 <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
-  <tr><td style="background:#111111;padding:40px 30px;text-align:center;">
-    <h1 style="color:#ffffff;margin:0;font-size:28px;font-weight:700;">Grip&Grab</h1>
-    <p style="color:rgba(255,255,255,0.75);margin:10px 0 0;font-size:15px;font-weight:500;">Sunday HIIT — Registration Confirmed</p>
+  <tr><td style="background:linear-gradient(135deg,#ff6b6b 0%,#f7d794 100%);padding:40px 30px;text-align:center;">
+    <h1 style="color:#000;margin:0;font-size:28px;font-weight:700;">Grip&Grab</h1>
+    <p style="color:rgba(0,0,0,0.6);margin:10px 0 0;font-size:15px;font-weight:500;">Sunday HIIT — Registration Confirmed</p>
   </td></tr>
   <tr><td style="padding:40px 40px 20px;">
     <h2 style="color:#1a1a1a;margin:0;font-size:22px;">Hi ${name},</h2>
@@ -281,7 +281,7 @@ function buildSundayUserEmail(name) {
   </td></tr>
   <tr><td style="padding:20px 40px 28px;background:#f8f9fc;border-top:1px solid #e5e7eb;text-align:center;">
     <p style="margin:0;color:#9ca3af;font-size:11px;">See you on Sunday! Get ready to push your limits.</p>
-    <p style="margin:8px 0 0;color:#9ca3af;font-size:11px;">Questions? <a href="mailto:haristhenics06@gmail.com" style="color:#111111;text-decoration:none;">Email us</a></p>
+    <p style="margin:8px 0 0;color:#9ca3af;font-size:11px;">Questions? <a href="mailto:haristhenics06@gmail.com" style="color:#ff6b6b;text-decoration:none;">Email us</a></p>
   </td></tr>
 </table>
 </td></tr></table></div>`;
@@ -291,9 +291,9 @@ function buildSundayAdminEmail(name, phone, email, paymentId) {
   return `<div style="font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#f4f7fa;padding:40px 20px;">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
 <table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
-  <tr><td style="background:#111111;padding:40px 30px;text-align:center;">
-    <h1 style="color:#ffffff;margin:0;font-size:24px;font-weight:700;">New Registration</h1>
-    <p style="color:rgba(255,255,255,0.75);margin:10px 0 0;font-size:14px;">Sunday HIIT Class</p>
+  <tr><td style="background:linear-gradient(135deg,#ff6b6b 0%,#f7d794 100%);padding:40px 30px;text-align:center;">
+    <h1 style="color:#000;margin:0;font-size:24px;font-weight:700;">New Registration</h1>
+    <p style="color:rgba(0,0,0,0.6);margin:10px 0 0;font-size:14px;">Sunday HIIT Class</p>
   </td></tr>
   <tr><td style="padding:30px 40px;">
     <table width="100%" cellpadding="0" cellspacing="0">

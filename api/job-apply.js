@@ -36,9 +36,9 @@ module.exports = async function handler(req, res) {
 <html><head><meta charset="UTF-8"></head>
 <body style="margin:0;padding:0;background:#0e0e0e;font-family:'Helvetica Neue',Arial,sans-serif;">
   <div style="max-width:540px;margin:32px auto;background:#1a1a1a;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);">
-    <div style="background:#111111;padding:24px 28px;">
-      <p style="margin:0;font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:2px;text-transform:uppercase;">Grip &amp; Grab — Careers</p>
-      <h2 style="margin:6px 0 0;font-size:22px;color:#ffffff;font-weight:800;">💼 New Job Application</h2>
+    <div style="background:linear-gradient(135deg,#ff6b6b,#f7d794);padding:24px 28px;">
+      <p style="margin:0;font-size:11px;font-weight:700;color:rgba(0,0,0,0.5);letter-spacing:2px;text-transform:uppercase;">Grip &amp; Grab — Careers</p>
+      <h2 style="margin:6px 0 0;font-size:22px;color:#000;font-weight:800;">💼 New Job Application</h2>
     </div>
     <div style="padding:24px 28px;">
       <table style="width:100%;border-collapse:collapse;">
