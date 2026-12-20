@@ -48,8 +48,8 @@ module.exports = async function handler(req, res) {
     halfyearly: 'Half Yearly — ₹44,000 (Inclusive of all taxes)',
     yearly:     'Yearly — ₹72,000 (Inclusive of all taxes)',
     trial:      'Trial Class — ₹2,000',
-    'kids-monthly':    'Kids Monthly — ₹6,000 (Inclusive of GST)',
-    'harish-monthly':  'Train with Haristhenics — 1 Year Program',
+    'kids-monthly':    'Kids Monthly — ₹6,000 (Inclusive of all taxes)',
+    'harish-monthly':  'Train with Haristhenics — Monthly Program (₹18,000, Inclusive of all taxes)',
     'harish-day':      'Train for a Day with Haristhenics — ₹2,000',
     'day-pass':        'Day Pass — ₹1,000',
   };

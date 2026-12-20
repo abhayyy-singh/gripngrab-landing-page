@@ -103,7 +103,7 @@
 
       <div class="dpm-header">
         <h3 id="dpFormTitle">Day Pass — Grip&amp;Grab</h3>
-        <p>₹1,000 &nbsp;·&nbsp; Monday to Saturday</p>
+        <p>₹1,000, inclusive of all taxes &nbsp;·&nbsp; Monday to Saturday</p>
       </div>
 
       <form id="dpForm" class="dpm-form" novalidate autocomplete="on">

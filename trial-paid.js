@@ -117,7 +117,7 @@
 
       <div class="ptm-header">
         <h3 id="ptFormTitle">Book Your Trial Class</h3>
-        <p>Pay ₹2,000 to reserve your spot.</p>
+        <p>Pay ₹2,000 (inclusive of all taxes) to reserve your spot.</p>
       </div>
 
       <form id="ptForm" class="ptm-form" novalidate autocomplete="on">
