@@ -191,7 +191,7 @@ module.exports = async function handler(req, res) {
                   : isDayPass
                     ? `Your <strong>Day Pass</strong> at <strong>Grip&amp;Grab ${centerName}</strong> is confirmed. Walk in anytime during your chosen session on the booked date.`
                     : isClassSlot
-                      ? `Your class <strong>${planLabel}</strong> at <strong>Grip&amp;Grab ${centerName}</strong> is booked. See you at the studio!`
+                      ? `Your class <strong>${planLabel}</strong> at <strong>${centerName.startsWith('Grip&Grab') ? centerName.replace('Grip&Grab', 'Grip&amp;Grab') : 'Grip&amp;Grab ' + centerName}</strong> is booked. See you at the studio!`
                       : `Your <strong>${planLabel}</strong> membership at <strong>Grip&amp;Grab</strong> is now active. Welcome to the family!`
               }
             </p>
@@ -393,7 +393,7 @@ module.exports = async function handler(req, res) {
     html: `
 <div style="font-family:monospace;padding:24px;background:#0a0a0a;color:#fff;max-width:480px;">
   <h2 style="margin:0 0 16px;">${plan === 'class-slot' ? 'New Class Booking' : plan === 'trial' ? 'New Trial Booking' : plan === 'day-pass' ? 'New Day Pass Booking' : plan === 'harish-monthly' ? 'New Enrollment' : 'New Membership Booking'}</h2>
-  <table style="width:100%;border-collapse:collapse;font-size:14px;">
+  <table style="width:100%;border-collapse:collapse;font-size:14px;color:#ffffff;">
     <tr><td style="padding:8px 0;color:#aaa;">Name</td><td style="padding:8px 0;font-weight:bold;">${name}</td></tr>
     <tr><td style="padding:8px 0;color:#aaa;">Email</td><td style="padding:8px 0;">${email}</td></tr>
     <tr><td style="padding:8px 0;color:#aaa;">Phone</td><td style="padding:8px 0;">${phone}</td></tr>
