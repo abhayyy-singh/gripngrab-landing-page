@@ -237,7 +237,7 @@
   <!-- Hero Section -->
   <section class="hero bn-hero" id="home">
     <!-- src is chosen by the script below: Bambu placeholder on wide screens, our own testimonial video on phones -->
-    <video class="bn-hero__video" id="bnHeroVideo" muted loop playsinline preload="auto"></video>
+    <video class="bn-hero__video" id="bnHeroVideo" autoplay muted loop playsinline preload="auto"></video>
     <script>
       (function () {
         var v = document.getElementById('bnHeroVideo');
@@ -253,8 +253,18 @@
           v.setAttribute('poster', mq.matches ? DESKTOP_POSTER : MOBILE_POSTER);
           v.src = want;
           v.muted = true;
+          tryPlay();
+        }
+        /* phones can refuse the first play() (slow net, data saver, low-power mode): retry on every signal we get */
+        function tryPlay() {
+          v.muted = true;
           var p = v.play(); if (p && p.catch) p.catch(function () {});
         }
+        ['loadeddata', 'canplay', 'stalled'].forEach(function (ev) { v.addEventListener(ev, function () { if (v.paused) tryPlay(); }); });
+        document.addEventListener('visibilitychange', function () { if (!document.hidden && v.paused) tryPlay(); });
+        ['touchstart', 'pointerdown', 'scroll', 'click'].forEach(function (ev) {
+          window.addEventListener(ev, function () { if (v.paused) tryPlay(); }, { once: true, passive: true });
+        });
         pick();
         if (mq.addEventListener) mq.addEventListener('change', pick); else mq.addListener(pick);
       })();
