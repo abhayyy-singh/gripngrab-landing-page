@@ -9,7 +9,7 @@
     <!-- Primary SEO Meta Tags -->
     <title>Grip&Grab - Best Gym in Delhi | Calisthenics, Weight Training & Mobility Center</title>
     <meta name="description" content="Transform your fitness journey at Grip&Grab - Delhi's premier gym in Lajpat Nagar & Saket. Expert coaching in calisthenics, weight training, mobility work, and pain management. Flexible timings. Book a trial class today!">
-    <meta name="keywords" content="gym in delhi, best gym lajpat nagar, gym in saket, calisthenics training delhi, weight training, mobility training, pain management, fitness center delhi, grip and grab gym, personal training delhi, gym near defence colony">
+    <meta name="keywords" content="gym in delhi, best gym lajpat nagar, gym in saket, calisthenics training delhi, weight training, mobility training, pain management, fitness center delhi, grip and grab gym, personalized training delhi, gym near defence colony">
     <meta name="author" content="Grip&Grab">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="language" content="English">
@@ -59,6 +59,10 @@
     <!-- Main Stylesheet -->
    <!-- <link rel="stylesheet" href="style.css?v=20251022"> -->
     <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="new-design/css/bambu-components.css">
+    <link rel="stylesheet" href="new-design/css/new-design.css">
+    <link rel="stylesheet" href="new-design/css/modals.css">
     
 
  
@@ -80,6 +84,7 @@
     
     <!-- Razorpay SDK - For Payment Gateway -->
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="new-design/js/rzp-fullscreen.js"></script>
 
 
 
@@ -135,8 +140,7 @@
           "Wednesday",
           "Thursday",
           "Friday",
-          "Saturday",
-          "Sunday"
+          "Saturday"
         ],
         "opens": "06:00",
         "closes": "22:00"
@@ -193,61 +197,76 @@
 
 <body>
   <!-- Navbar -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-left">
-      <img src="./logo.png" alt="Grip&Grab Logo" class="logo" />
-    </div>
-    <div class="nav-center">
-      <a href="#home">Home</a>
-      <a href="#timeline" onclick="scrollToSection('timeline')">Why Us?</a>
-      <a href="#testimonials" onclick="scrollToSection('testimonials')">Testimonials</a>
-      <a href="#pricing" onclick="scrollToSection('pricing')">Membership</a>
-      <a href="#sunday-class" onclick="scrollToSection('sunday-class')">Sunday Class</a>
-
-    </div>
-    <div class="nav-right">
-      <button class="btn join" data-membership-trigger>Join Now</button>
-      <button class="btn trainer" onclick="scrollToSection('how-it-works')">About Us</button>
-    </div>
-    <div class="hamburger" id="hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
+  <nav class="navbar bn-nav" id="navbar">
+    <div class="bn-pill">
+      <!-- mobile: logo on the left -->
+      <a href="#home" class="bn-logo bn-logo--m" aria-label="Grip&Grab home"><img src="./images/g&g logo.png" alt="Grip&Grab Logo"></a>
+      <!-- desktop: 3 links on the left -->
+      <div class="bn-side bn-side--left">
+        <a href="classes-schedule.html">Schedule</a>
+        <a href="#pricing" onclick="scrollToSection('pricing')">Membership</a>
+        <a href="#testimonials" onclick="scrollToSection('testimonials')">Reviews</a>
+      </div>
+      <!-- desktop: logo in the centre -->
+      <a href="#home" class="bn-logo bn-logo--d" aria-label="Grip&Grab home"><img src="./images/g&g logo.png" alt="Grip&Grab Logo"></a>
+      <!-- mobile: wordmark in the centre -->
+      <a href="#home" class="bn-word">Grip&amp;Grab</a>
+      <!-- desktop: links on the right -->
+      <div class="bn-side bn-side--right">
+        <a href="#visit" onclick="scrollToSection('visit')">Visit</a>
+        <a href="#how-it-works" onclick="scrollToSection('how-it-works')">About Us</a>
+        <a href="#" data-paid-trial-trigger>Trial Class</a>
+      </div>
+      <!-- mobile: the site's own hamburger, opens the full black menu -->
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
     </div>
   </nav>
 
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobileMenu">
     <a href="#home">Home</a>
-    <a href="#timeline" onclick="scrollToSection('timeline')">Our Process</a>
     <a href="#testimonials" onclick="scrollToSection('testimonials')">Testimonials</a>
     <a href="#pricing" onclick="scrollToSection('pricing')">Membership</a>
-    <a href="#sunday-class" onclick="scrollToSection('sunday-class')">Sunday Class</a>
+    <a href="classes-schedule.html">Classes &amp; Schedule</a>
+    <a href="#how-it-works" onclick="scrollToSection('how-it-works')">About Us</a>
     <a href="#" data-membership-trigger>Join Now</a>
     <!-- <a href="https://www.haristhenics.com/?open=sundayClass#pricing-section" onclick="toggleMobileMenu()">Weekend Class</a> -->
 
   </div>
 
   <!-- Hero Section -->
-  <section class="hero" id="home">
-   
-    <div class="hero-content">
-      <!-- Images pehle -->
-    <div class="image-bg">
-        <img src="./images/Untitled-2.png" alt="LOGO" >
-    </div>
-    <div class="containerfortext">
-      <h1>
-        Your New<br>
-        Favourite<br>
-        Fitness Spot
-      </h1>
-      <p class="hero-subtitle">
-        Transforming Lives Through Movements
-      </p>
-      <p class="hero-cta" onclick="scrollToSection('how-it-works')" style="cursor: pointer;">Get Started</p>
+  <section class="hero bn-hero" id="home">
+    <!-- src is chosen by the script below: Bambu placeholder on wide screens, our own testimonial video on phones -->
+    <video class="bn-hero__video" id="bnHeroVideo" muted loop playsinline preload="auto"></video>
+    <script>
+      (function () {
+        var v = document.getElementById('bnHeroVideo');
+        var mq = window.matchMedia('(min-width: 900px)');
+        var DESKTOP = 'new-design/assets/video/hero-desktop.mp4';   /* hero footage */
+        var DESKTOP_POSTER = 'new-design/assets/photos/hero-desktop-poster.jpg';
+        var MOBILE = 'new-design/assets/video/hero-phone.mp4';  /* hero footage, phone crop */
+        var MOBILE_POSTER = 'new-design/assets/photos/hero-phone-poster.jpg';
+        function pick() {
+          var want = mq.matches ? DESKTOP : MOBILE;
+          if (v.getAttribute('data-src') === want) return;
+          v.setAttribute('data-src', want);
+          v.setAttribute('poster', mq.matches ? DESKTOP_POSTER : MOBILE_POSTER);
+          v.src = want;
+          v.muted = true;
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        }
+        pick();
+        if (mq.addEventListener) mq.addEventListener('change', pick); else mq.addListener(pick);
+      })();
+    </script>
+    <div class="bn-hero__shade"></div>
+    <div class="bn-hero__inner">
+      <h1>Your New<br>Favourite<br>Fitness Spot</h1>
+      <p class="bn-hero__sub">Transforming lives through movement. Strength, HIIT, kids fitness and personalized training, all under one roof.</p>
+      <div class="bn-hero__row">
+        <button class="bn-btn bn-btn--light" data-membership-trigger>Join Now</button>
+        <a class="bn-btn bn-btn--outline" href="classes-schedule.html">Book Your Session</a>
       </div>
-    </div>
     </div>
   </section>
 
@@ -256,932 +275,466 @@
 
 
 <!-- How It Works Section -->
-<section class="how-it-works-section" id="how-it-works">
-  <div class="how-it-works-content">
-    <div class="how-text animate-left">
-      <h2>About <br>Grip&Grab</h2>
-      <p>
-        Grip&Grab is a movement-driven fitness space designed to meet all your training needs under one roof. Whether you're dealing with pain or injury, working to improve mobility, learning new skills, or pursuing a complete body transformation — everything happens here.
-        Our approach is simple: we tailor every movement to your body. From rehab and prehab programs to mobility training, body posture correction, and muscle imbalances, each workout is customized to help you move better, recover smarter, and grow stronger.
-        You don't need multiple places for different goals — at Grip&Grab, it's all part of one integrated system designed to help you move freely, efficiently, and with purpose.
-        Whether you're a beginner, athlete, or someone having chronic pain, this is where your fitness journey transforms into a lifestyle. We blend calisthenics, bodyweight, functional training, and learning new skills with cutting-edge mobility and pain-management techniques, all within a supportive community that grows together.
-        At Grip&Grab, you're not just a member — you're part of a movement.
-
-        Grip&Grab – Move Better. Live Stronger
-
-        <!-- <a href="https://www.haristhenics.com/?open=sundayClass#pricing-section" class="pt-btn">Join Our Exclusive <br> Weekend Class / Workshops</a> -->
-        
-      </p>
-    </div>
-
-    <div class="how-media animate-right">
-      <div class="phone-frame">
-        <img src="./video/pngwing.com.png" alt="Phone Frame" class="phone-png" />
-        <video id="autoPlayVideo" src="./video/website phone video cp.mp4" poster="your-thumbnail.webp" muted loop playsinline preload="metadata" class="phone-video"></video>
-        <!-- Floating Labels -->
-      </div>
-    </div>
+<!-- ===== NEW DESIGN: About (Bambu structure, Grip&Grab content) ===== -->
+<section class="bh-intro" id="how-it-works">
+  <h2 class="gg-h2 gg-h2--lg">About <br>Grip&amp;Grab</h2>
+  <div class="bh-intro-copy">
+    <p class="bh-body-lg">Grip&amp;Grab is a movement-driven fitness space designed to meet all your training needs under one roof. Whether you're dealing with pain or injury, working to improve mobility, learning new skills, or pursuing a complete body transformation, everything happens here.</p>
+    <p class="bh-body-lg">Our approach is simple: we tailor every movement to your body. From rehab and prehab programs to mobility training, posture correction and muscle imbalances, each workout is customized to help you move better, recover smarter, and grow stronger.</p>
+    <p class="bh-body-lg">At Grip&amp;Grab, you're not just a member, you're part of a movement. <strong>Move Better. Live Stronger.</strong></p>
   </div>
 </section>
 
-  <!-- Timeline Section (NEW) -->
-  <section class="timeline-section" id="timeline">
+<section class="bh-section">
+  <div class="bh-section-head">
+    <h2 class="gg-h2">The Grip&amp;Grab Experience</h2>
+    <p class="bh-muted">Everything you need for training, recovery and downtime, all under one roof.</p>
+  </div>
+  <div class="bh-grid-3">
+        <div class="bh-tile" data-class-tile>
+          <div class="bh-tile-media">
+            <video class="bh-tile-img" data-tile-src="new-design/assets/video/tile-calisthenics.mp4" muted loop playsinline preload="none" poster="new-design/assets/photos/tile-calisthenics-poster.jpg" aria-label="Calisthenics"></video>
+            <span class="bh-tile-play" aria-hidden="true"></span>
+          </div>
+          <h3 class="bh-h3">Calisthenics</h3>
+          <div class="bh-tile-row"><div class="bh-tile-desc-wrap"><p class="bh-muted">Bodyweight Strength, The New Skill.</p></div><button type="button" class="bh-tile-cta" data-class-schedule-trigger data-cs-group="calisthenics">Book Now</button></div>
+        </div>
+        <div class="bh-tile" data-class-tile>
+          <div class="bh-tile-media">
+            <video class="bh-tile-img" data-tile-src="new-design/assets/video/tile-hiit.mp4" muted loop playsinline preload="none" poster="new-design/assets/photos/tile-hiit-poster.jpg" aria-label="HIIT &amp; Hyrox"></video>
+            <span class="bh-tile-play" aria-hidden="true"></span>
+          </div>
+          <h3 class="bh-h3">HIIT &amp; Hyrox</h3>
+          <div class="bh-tile-row"><div class="bh-tile-desc-wrap"><p class="bh-muted">High Energy, Built To Burn.</p></div><button type="button" class="bh-tile-cta" data-class-schedule-trigger data-cs-group="hiit">Book Now</button></div>
+        </div>
+        <div class="bh-tile" data-class-tile>
+          <div class="bh-tile-media">
+            <video class="bh-tile-img" data-tile-src="new-design/assets/video/tile-strength.mp4" muted loop playsinline preload="none" poster="new-design/assets/photos/tile-strength-poster.jpg" aria-label="Strength &amp; Shred"></video>
+            <span class="bh-tile-play" aria-hidden="true"></span>
+          </div>
+          <h3 class="bh-h3">Strength &amp; Shred</h3>
+          <div class="bh-tile-row"><div class="bh-tile-desc-wrap"><p class="bh-muted">Build Strength, Shred Fat.</p></div><button type="button" class="bh-tile-cta" data-class-schedule-trigger data-cs-group="strength">Book Now</button></div>
+        </div>
+        <div class="bh-tile" data-class-tile>
+          <div class="bh-tile-media">
+            <video class="bh-tile-img" data-tile-src="new-design/assets/video/tile-toning.mp4" muted loop playsinline preload="none" poster="new-design/assets/photos/tile-toning-poster.jpg" aria-label="Legs, Booty &amp; Toning"></video>
+            <span class="bh-tile-play" aria-hidden="true"></span>
+          </div>
+          <h3 class="bh-h3">Legs, Booty &amp; Toning</h3>
+          <div class="bh-tile-row"><div class="bh-tile-desc-wrap"><p class="bh-muted">Sculpt, Tone, Stay Strong.</p></div><button type="button" class="bh-tile-cta" data-class-schedule-trigger data-cs-group="toning">Book Now</button></div>
+        </div>
+        <div class="bh-tile" data-class-tile>
+          <div class="bh-tile-media">
+            <video class="bh-tile-img" data-tile-src="new-design/assets/video/tile-yoga.mp4" muted loop playsinline preload="none" poster="new-design/assets/photos/tile-yoga-poster.jpg" aria-label="Yoga &amp; Pain Management"></video>
+            <span class="bh-tile-play" aria-hidden="true"></span>
+          </div>
+          <h3 class="bh-h3">Yoga &amp; Pain Management</h3>
+          <div class="bh-tile-row"><div class="bh-tile-desc-wrap"><p class="bh-muted">Breathe, Stretch, Move Freely.</p></div><button type="button" class="bh-tile-cta" data-class-schedule-trigger data-cs-group="pain">Book Now</button></div>
+        </div>
+        <div class="bh-tile" data-class-tile>
+          <div class="bh-tile-media">
+            <video class="bh-tile-img" data-tile-src="new-design/assets/video/kids.mp4" muted loop playsinline preload="none" poster="new-design/assets/photos/kids-poster.jpg" aria-label="Kids Fitness"></video>
+            <span class="bh-tile-play" aria-hidden="true"></span>
+          </div>
+          <h3 class="bh-h3">Kids Fitness</h3>
+          <div class="bh-tile-row"><div class="bh-tile-desc-wrap"><p class="bh-muted">Strength &amp; Confidence, Built Early.</p></div><button type="button" class="bh-tile-cta" data-kids-trigger>Book Now</button></div>
+        </div>
+  </div>
+  <div class="cs-cta-row"><a class="bh-btn bh-btn-light" href="classes-schedule.html">Classes &amp; Schedule</a></div>
+</section>
+
+<section class="timeline-section gg-approach" id="timeline" hidden style="display:none">
     <div class="timeline-header">
-      <h2>What Makes <span class="highlight-green">Us Different</span></h2>
-      <p class="subtitle">"The one Stop Shop"</p>
+      <h2>Our Approach</h2>
+      <p class="subtitle">What makes us different, "the one stop shop"</p>
     </div>
-    
     <div class="timeline-container">
       <div class="timeline-line"></div>
       <div class="timeline-progress" id="timelineProgress"></div>
-      
       <div class="timeline-item" data-step="1">
         <div class="timeline-number">01</div>
         <div class="timeline-dot"></div>
         <div class="timeline-content">
-          <h3 class="timeline-heading">
-            Personalized Training
-            </h3>
-          <p class="timeline-description">
-
-At Grip&Grab, our coaches don’t just train you — they guide, support, and push you to bring out your best. You’ll never feel left out here. Every session is built around your goals, movement patterns, and progress, ensuring you receive the same level of focused attention and care as in a personal training session.
-
-Our coaches tailor each session to your specific needs, helping you move better, perform stronger, and feel more confident — all within our community-driven space.
-          </p>
+          <h3 class="timeline-heading">Personalized Training</h3>
+          <p class="timeline-description">Our coaches don't just train you, they guide, support and push you to bring out your best. Every session is built around your goals and movement patterns.</p>
+          <div class="gg-frame"><img src="new-design/assets/photos/ph-personal.jpg" alt="Personalized Training" loading="lazy"></div>
         </div>
       </div>
-
       <div class="timeline-item" data-step="2">
         <div class="timeline-number">02</div>
         <div class="timeline-dot"></div>
         <div class="timeline-content">
           <h3 class="timeline-heading">Our Coaches</h3>
-          <p class="timeline-description">
-            Our Experienced Coaches bring years of experience in calisthenics, weight training, and mobility work. They provide hands-on guidance, and push you safely towards your goals while ensuring proper technique and injury prevention.
-          </p>
+          <p class="timeline-description">Experienced coaches in calisthenics, weight training and mobility work. Hands-on guidance that pushes you safely towards your goals.</p>
+          <div class="gg-frame"><img src="new-design/assets/photos/ph-team.jpg" alt="Our Coaches" loading="lazy"></div>
         </div>
       </div>
-
       <div class="timeline-item" data-step="3">
         <div class="timeline-number">03</div>
         <div class="timeline-dot"></div>
         <div class="timeline-content">
-          <h3 class="timeline-heading"> Movement-Based Philosophy</h3>
-          <p class="timeline-description">
-            The Best Part About Grip&Grab? You Never Get Bored.
-
-At Grip&Grab, we bring the essence of movement to life. Our training is dynamic, constantly evolving—with new skills to learn, fresh routines to explore, and programs that adapt regularly to keep your body and mind engaged.
-
-Grip&Grab is not just a gym—it’s a holistic movement center. We help people move better, feel better, and live pain-free. Our focus spans across strength, flexibility, mobility, and skill development, with a strong foundation in joint health—because progress should never come at the cost of injury.
-
-We're here to make sure your growth is sustainable, pain-free, and always exciting.
-
-
-          </p>
+          <h3 class="timeline-heading">Movement-Based Philosophy</h3>
+          <p class="timeline-description">The best part about Grip&amp;Grab? You never get bored. Dynamic training, new skills to learn, fresh routines and programs that adapt regularly.</p>
+          <div class="gg-frame"><img src="new-design/assets/photos/ph-functional.webp" alt="Movement-Based Philosophy" loading="lazy"></div>
         </div>
       </div>
-
       <div class="timeline-item" data-step="4">
         <div class="timeline-number">04</div>
         <div class="timeline-dot"></div>
         <div class="timeline-content">
           <h3 class="timeline-heading">Flexible Timings</h3>
-          <p class="timeline-description">
-            At Grip&Grab, we believe your fitness should move at your pace — not your clock’s. That’s why we’ve designed a space where time bends around you. Whether it’s early morning, mid-day, or late evening, you train when your mind and body are ready. There’s no hour limit, no booking, and no rush — just you and your focus. Here, you can spend as much time as you want without fitting into someone else’s schedule. Our philosophy is simple: fitness should be flexible, mindful, and free from time pressure. Because at Grip&Grab, every session is about quality — not the clock
-          </p>
+          <p class="timeline-description">Your fitness should move at your pace, not your clock's. Early morning, mid-day or late evening, you train when your mind and body are ready.</p>
+          <div class="gg-frame"><img src="new-design/assets/photos/ph-equipment.jpg" alt="Flexible Timings" loading="lazy"></div>
         </div>
       </div>
-
       <div class="timeline-item" data-step="5">
         <div class="timeline-number">05</div>
         <div class="timeline-dot"></div>
         <div class="timeline-content">
           <h3 class="timeline-heading">Limitless Possibilities</h3>
-          <p class="timeline-description">
-            At Grip&Grab, we focus on every aspect of fitness—calisthenics, weight training, skill-building, and even pain management. Whether you want to grow stronger, move better, or recover smarter, we’ve got it all under one roof.</P>
+          <p class="timeline-description">Calisthenics, weight training, skill-building and even pain management. Grow stronger, move better and recover smarter, all under one roof.</p>
+          <div class="gg-frame"><img src="new-design/assets/photos/ph-group.jpg" alt="Limitless Possibilities" loading="lazy"></div>
         </div>
       </div>
-
       <div class="timeline-item" data-step="6">
         <div class="timeline-number">06</div>
         <div class="timeline-dot"></div>
         <div class="timeline-content">
-          <h3 class="timeline-heading">Trial Sessions</h3>
-          <p class="timeline-description">
-            Experience our training philosophy in a trial session. Get a taste of our coaching style, meet our trainers, and see if Grip&Grab is the right fit for your fitness journey before making any commitment.
-          </p>
+          <h3 class="timeline-heading">Trial Classes</h3>
+          <p class="timeline-description">Experience our training in a trial class. Meet the coaches and see if Grip&amp;Grab is the right fit before you commit to anything.</p>
+          <div class="gg-frame"><img src="new-design/assets/photos/ph-gym-floor.jpg" alt="Trial Classes" loading="lazy"></div>
         </div>
       </div>
     </div>
+  <div class="cs-cta-row"><a class="bh-btn bh-btn-light" href="classes-schedule.html">Classes &amp; Schedule</a></div>
   </section>
-
-<!--video card section removed from here -->
-<!--gallery section removed -->
-
-
-  <!-- Testimonial Section -->
-  <section class="testimonial-section" id="testimonials">
-    <h2 class="testimonial-heading">Listen What Our Clients Say</h2>
-    <div class="testimonial-cards">
-      <div class="testimonial-card animate-up">
-        <div class="video-container">
-          <video src="./video/shubamsir.mp4" poster="./images/g&g logo.png" muted loop ></video>
-          <div class="testimonial-overlay"></div>
-          <div class="play-icon">
-            <i class="fas fa-play"></i>
-          </div>
-        </div>
-        <div class="testimonial-info">
-          <h4>Shubam</h4>
-          <p>Grip&Grab completely changed my fitness game. The personalized approach and community support made all the difference in achieving my goals.</p>
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card animate-up">
-        <div class="video-container">
-          <video src="./video/shrishtifinal.mp4" poster="./images/g&g logo.png" muted loop></video>
-          <div class="testimonial-overlay"></div>
-          <div class="play-icon">
-            <i class="fas fa-play"></i>
-          </div>
-        </div>
-        <div class="testimonial-info">
-          <h4>Shrishti</h4>
-          <p>Personalized training and amazing resultss! The coaches here really understand how to push you while keeping safety as the priority.</p>
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card animate-up">
-        <div class="video-container">
-          <video src="./video/anuradhamamintro.mp4" poster="./images/g&g logo.png" muted loop></video>
-          <div class="testimonial-overlay"></div>
-          <div class="play-icon">
-            <i class="fas fa-play"></i>
-          </div>
-        </div>
-        <div class="testimonial-info">
-          <h4>Anuradha</h4>
-          <p>I finally stuck to a routine. These guys are pros! The combination of different training styles keeps things interesting and effective.</p>
-          <div class="testimonial-rating">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Add this before </section> closing tag -->
-<div class="google-reviews-cta">
-  <a href="https://www.google.com/maps/place/Grip%26Grab+Fitness/@28.5736719,77.238414,17z/data=!3m1!4b1!4m6!3m5!1s0x390ce3b8fc6867db:0x676b25f713a2cc76!8m2!3d28.5736719!4d77.238414!16s%2Fg%2F11t31327fv?entry=ttu&g_ep=EgoyMDI1MTAyMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="google-review-btn">
-    <span>See What People Say About Us On Google</span>
-    <i class="fab fa-google"></i>
-  </a>
-</div>
-  </section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <!-- Pricing Section -->
-  <section class="pricing-section" id="pricing">
-    <div class="pricing-container">
-      <div class="pricing-header">
-        <h2>Choose Your Plan</h2>
-        <p>Flexible membership options designed to fit your fitness journey and budget</p>
-      </div>
-      
-      <div class="pricing-cards">
-        
-        <!-- Monthly Plan -->
-        <div class="pricing-card">
-          <div class="pricing-badge">Most Flexible</div>
-          <div class="pricing-header-card">
-            <h3>Monthly</h3>
-            <div class="pricing-amount">
-              <span class="currency">₹</span>
-              <span class="price">12,000</span>
-              <span class="period"> /month</span>
-            </div>
-            <div class="pricing-save">Regular</div>
-            <div class="pricing-gst">Inclusive of all taxes</div>
-          </div>
-          <div class="pricing-features">
-            
-          </div>
-          <button class="pricing-btn" data-membership-trigger>Start Your Journey</button>
-        </div>
-
-        <!-- Quarterly Plan -->
-        <div class="pricing-card">
-          <div class="pricing-badge">Great Value</div>
-          <div class="pricing-header-card">
-            <h3>Quarterly</h3>
-            <div class="pricing-amount">
-              <span class="currency">₹</span>
-              <span class="price">26,000</span>
-              
-              <span class="period">/3 months</span>
-            </div>
-            <div class="pricing-save">Save ₹10,000</div>
-            <div class="pricing-gst">Inclusive of all taxes</div>
-          </div>
-          <div class="pricing-features">
-            
-          </div>
-          <button class="pricing-btn" data-membership-trigger>See the Difference in your body and movements</button>
-        </div>
-
-        <!-- Half Yearly Plan -->
-        <div class="pricing-card popular">
-          <div class="pricing-badge popular-badge">Most Popular</div>
-          <div class="pricing-header-card">
-            <h3>Half Yearly</h3>
-            <div class="pricing-amount">
-              <span class="currency">₹</span>
-              <span class="price">44,000</span>
-              <span class="period">/6 months</span>
-            </div>
-            <div class="pricing-save">Save ₹28,000</div>
-            <div class="pricing-gst">Inclusive of all taxes</div>
-          </div>
-          <div class="pricing-features">
-            <ul>
-      
-            </ul>
-          </div>
-          <button class="pricing-btn popular-btn" data-membership-trigger>6 Months to Fall in Love with Yourself Again</button>
-        </div>
-
-        <!-- Yearly Plan -->
-        <div class="pricing-card">
-          <div class="pricing-badge">Best Deal</div>
-          <div class="pricing-header-card">
-            <h3>Yearly</h3>
-            <div class="pricing-amount">
-              <span class="currency">₹</span>
-              <span class="price">72,000</span>
-              <span class="period">/year</span>
-            </div>
-            <div class="pricing-save">Save ₹72,000</div>
-            <div class="pricing-gst">Inclusive of all taxes</div>
-          </div>
-          <div class="pricing-features">
-            <ul>
-          
-              
-            </ul>
-          </div>
-          <button class="pricing-btn" data-membership-trigger type="button">Experience Unmatched Transformation in One Year</button>
-        </div>
-
-        <!-- Kids Fitness Plan -->
-<div class="pricing-card">
-  <div class="pricing-badge">For Young Champions</div>
-  <div class="pricing-header-card">
-    <h3>Kids Fitness</h3>
-  </div>
-  <div class="pricing-amount">
-    <span class="currency">₹</span>
-    <span class="price">6,000</span>
-    <span class="period">/month</span>
-  </div>
-  <div class="pricing-save">Mon, Wed, Fri Sessions</div>
-  <div class="pricing-gst">Inclusive of all taxes</div>
-  
-  <div class="pricing-features">
-    <ul>
-      <li><i class="fas fa-check"></i> 4:00 PM - 5:00 PM</li>
-      <li><i class="fas fa-check"></i> 5:00 PM - 6:00 PM</li>
-    </ul>
-  </div>
-  
-  <button class="pricing-btn" data-kids-trigger type="button">
-    Build Strong Foundations for Your Child
-  </button>
-</div>
-
-
-      </div>
-      
-      <div class="pricing-footer">
-        <p>All plans include access to both <a href="https://maps.app.goo.gl/J3rfKoqepiDsr1QW9" target="_blank" class="location-link">Lajpat Nagar</a> and <a href="https://maps.app.goo.gl/nZE5xFQWnohzjvSE6" target="_blank" class="location-link">Saket</a> locations</p>
-        <div class="pricing-contact">
-          <button class="trial-modal-trigger" data-paid-trial-trigger aria-label="Book your trial class">
-            Book Your Trial Class<br>with Grip&amp;Grab Coaches
-          </button>
-          <button class="daypass-btn" data-daypass-trigger aria-label="Get your day pass" type="button">
-            Get Your Day Pass (Self Training)
-          </button>
-          <a class="daypass-btn" href="/sunday-hiit.html" aria-label="Book your Sunday HIIT class" style="text-decoration:none">
-            Book Your Sunday HIIT Class
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-
-<!-- Premium Training Section -->
-<section class="premium-training-section" id="premium-training">
-  <div class="premium-training-container">
-    <div class="premium-training-header">
-    </div>
-    <div class="premium-card">
-      <div class="premium-card__badge">Limited Spots</div>
-      <div class="premium-card__title">Train with Haristhenics</div>
-      <div class="premium-card__tagline">
-        <span class="tagline-line"></span>
-        <span class="tagline-text">Get Personalised Training</span>
-        <span class="tagline-line"></span>
-      </div>
-      <div class="premium-card__desc">Specialized in pain management &amp; better movement.</div>
-      <div class="premium-card__personal">
-        <span class="personal-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-          </svg>
-        </span>
-        <span><strong>Harish Sharma</strong> will personally help you overcome pain and move better.</span>
-      </div>
-
-      <div class="premium-card__video">
-        <img
-          src="./harish bhaiya_.png"
-          alt="Train with Haristhenics"
-          class="premium-card__thumb"
-        />
-      </div>
-
-
-      <div class="premium-card__price">
-        <span class="premium-card__currency">₹</span>18,000
-        <span class="premium-card__period">/month, inclusive of all taxes</span>
-      </div>
-      <button class="premium-card__btn" data-harish-trigger type="button">
-        Join the Program
-      </button>
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- ==================== SUNDAY HIIT CLASS SECTION ==================== -->
-<style>
-.sunday-section{padding:48px 20px;background:#0a0a0a;text-align:center}
-.sunday-card{max-width:600px;margin:0 auto;background:linear-gradient(135deg,rgba(255,107,107,.08),rgba(247,215,148,.06));border:1.5px solid rgba(255,107,107,.3);border-radius:20px;padding:28px 22px;position:relative}
-.sunday-card__badge{display:inline-block;background:linear-gradient(135deg,#ff6b6b,#f7d794);color:#000;font-size:13px;font-weight:800;padding:7px 20px;border-radius:99px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:14px;box-shadow:0 4px 16px rgba(255,107,107,.35)}
-.sunday-card__title{font-size:clamp(1.6rem,6vw,2.1rem);font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
-.sunday-card__title span{background:linear-gradient(135deg,#ff6b6b,#f7d794);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.sunday-card__desc{font-size:15px;color:rgba(255,255,255,.65);margin:0 auto 18px;max-width:440px}
-.sunday-card__facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:22px;list-style:none;padding:0}
-.sunday-card__facts li{font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:8px 16px}
-.sunday-card__facts li b{color:#f7d794}
-.sunday-card__btn{display:block;width:100%;padding:15px 24px;background:linear-gradient(135deg,#ff6b6b,#f7d794);color:#000;font-size:16px;font-weight:800;font-family:'Poppins',sans-serif;border:none;border-radius:14px;text-decoration:none;text-transform:uppercase;letter-spacing:.05em;transition:opacity .2s,transform .15s}
-.sunday-card__btn:hover{opacity:.9;transform:translateY(-2px)}
-.sunday-card__btn:focus-visible{outline:2px solid #f7d794;outline-offset:3px}
-</style>
-<section class="sunday-section" id="sunday-class" aria-labelledby="sundayTitle">
-  <div class="sunday-card">
-    <div class="sunday-card__badge">Every Sunday</div>
-    <h2 class="sunday-card__title" id="sundayTitle">Sunday <span>Group HIIT</span> Class</h2>
-    <p class="sunday-card__desc">Crazy workout circuits, a hyping vibe, and a room full of like-minded people. One explosive session to start your Sunday right.</p>
-    <ul class="sunday-card__facts">
-      <li>Date <b id="sundayCardDate">Every Sunday</b></li>
-      <li>Starts <b>9:00 AM</b></li>
-      <li>Class fee <b>&#8377;500</b> (inclusive of all taxes)</li>
-      <li>Limited spots</li>
-    </ul>
-    <a class="sunday-card__btn" href="/sunday-hiit.html">Book Your Sunday HIIT Class</a>
-  </div>
-</section>
 <script>
-(function(){
-  var o=[{u:new Date('2026-11-07T12:00:00+05:30').getTime(),l:'7 November'},{u:new Date('2026-11-08T12:00:00+05:30').getTime(),l:'15 November'}];
-  var el=document.getElementById('sundayCardDate'),n=Date.now(),label=null;
-  for(var i=0;i<o.length;i++){if(n<o[i].u){label=o[i].l;break;}}
-  if(!label){var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),w=d.getDay();
-    d.setDate(d.getDate()+(w===0?(d.getHours()<12?0:7):7-w));label=d.toLocaleDateString('en-IN',{day:'numeric',month:'long'});}
-  if(el)el.textContent=label;
+/* Experience tiles: thumbnail by default; hover (desktop) or tap (mobile) plays/pauses */
+(function () {
+  var tiles = document.querySelectorAll('[data-class-tile]');
+  function loadVideo(v) {
+    /* data-tile-src, not data-src: the global lazy-loader in script.js overwrites data-src on videos that have no src */
+    var u = v.getAttribute('data-tile-src');
+    if (u) { v.removeAttribute('data-tile-src'); v.src = u; v.load(); }
+  }
+  function play(tile) {
+    var v = tile.querySelector('video.bh-tile-img');
+    loadVideo(v);
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    tile.classList.add('bh-tile--playing');
+  }
+  function pause(tile) {
+    var v = tile.querySelector('video.bh-tile-img');
+    v.pause();
+    tile.classList.remove('bh-tile--playing');
+  }
+  var isTouch = window.matchMedia('(hover: none)').matches;
+  tiles.forEach(function (tile) {
+    if (isTouch) {
+      tile.querySelector('.bh-tile-media').addEventListener('click', function () {
+        tile.classList.contains('bh-tile--playing') ? pause(tile) : play(tile);
+      });
+    } else {
+      tile.addEventListener('mouseenter', function () { play(tile); });
+      tile.addEventListener('mouseleave', function () { pause(tile); });
+    }
+  });
 })();
 </script>
-<!-- ==================== END SUNDAY HIIT CLASS SECTION ==================== -->
+<!-- ===== /NEW DESIGN ===== -->
 
-<!-- ==================== WORKSHOP VIDEOS SECTION ==================== -->
-<section class="workshop-section" id="workshop-videos" hidden style="display:none">
-  <div class="workshop-container">
-    <!-- Heading -->
-    <h2 class="workshop-heading">Watch Our Exclusive Workshop Videos</h2>
-    <p class="workshop-subtitle">Workshops are over, but you can still experience them by watching our exclusive workshop videos.</p>
-    
-    <!-- Video Slider -->
-    <div class="workshop-slider">
-      <div class="workshop-slider__track">
-        <!-- Video 1 -->
-        <a href="https://www.youtube.com/watch?v=amlmi3-WEtI&list=PLuPi9ePjBPUCmFWae8-wPs2E31_MWaAgn" target="_blank" rel="noopener noreferrer" class="workshop-slide">
-          <div class="workshop-slide__thumbnail">
-            <img src="https://img.youtube.com/vi/amlmi3-WEtI/maxresdefault.jpg" alt="Workshop Video 1">
-            <div class="workshop-slide__play">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-            </div>
-          </div>
-        </a>
-        
-        <!-- Video 2 -->
-        <a href="https://www.youtube.com/watch?v=GnkRjBKCg5w&list=PLuPi9ePjBPUCmFWae8-wPs2E31_MWaAgn" target="_blank" rel="noopener noreferrer" class="workshop-slide">
-          <div class="workshop-slide__thumbnail">
-            <img src="https://img.youtube.com/vi/GnkRjBKCg5w/maxresdefault.jpg" alt="Workshop Video 2">
-            <div class="workshop-slide__play">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-            </div>
-          </div>
-        </a>
-        
-        <!-- Video 3 -->
-        <a href="https://www.youtube.com/watch?v=kmG0VfvaR0I&list=PLuPi9ePjBPUCmFWae8-wPs2E31_MWaAgn" target="_blank" rel="noopener noreferrer" class="workshop-slide">
-          <div class="workshop-slide__thumbnail">
-            <img src="https://img.youtube.com/vi/kmG0VfvaR0I/maxresdefault.jpg" alt="Workshop Video 3">
-            <div class="workshop-slide__play">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-            </div>
-          </div>
-        </a>
-        
-        <!-- Video 4 -->
-        <a href="https://www.youtube.com/watch?v=hasfjFjPWhs&list=PLuPi9ePjBPUCmFWae8-wPs2E31_MWaAgn" target="_blank" rel="noopener noreferrer" class="workshop-slide">
-          <div class="workshop-slide__thumbnail">
-            <img src="https://img.youtube.com/vi/hasfjFjPWhs/maxresdefault.jpg" alt="Workshop Video 4">
-            <div class="workshop-slide__play">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-    
-    <!-- CTA Button -->
-    <a href="https://www.youtube.com/playlist?list=PLuPi9ePjBPUCmFWae8-wPs2E31_MWaAgn" target="_blank" rel="noopener noreferrer" class="workshop-cta">
-      Watch Our Exclusive Workshop Videos
-    </a>
-  </div>
-</section>
-<!-- ==================== END WORKSHOP VIDEOS SECTION ==================== -->
-
-
-
-
-
-  <!-- FAQ Section -->
-  <section class="faq-section" id="faq">
-    <div class="faq-container">
-      <div class="faq-content">
-        <!-- Left side intro text -->
-        <div class="faq-intro">
-          <h2>How can we help you?</h2>
-          <p>
-            Find answers to your questions here. If you don't find what you're looking for, feel free to reach out to us directly via WhatsApp or visit our gym.
-          </p>
-          <a href="tel:+917827373852" class="faq-all-btn">
-    <i class="fas fa-phone"></i>
-    Call Us
-</a>
-        </div>
-
-        <!-- Right side FAQ accordion -->
-        <div class="faq-accordion-container">
-          <div class="faq-accordion">
-            
-            <div class="faq-item">
-              <div class="faq-question" onclick="toggleFaq(this)">
-                <span>I'm a beginner. Will I be able to do these workouts?</span>
-                <i class="fas fa-plus faq-icon"></i>
-              </div>
-              <div class="faq-answer">
-                <p>Yes! Our workouts are designed for all levels. Whether you're just starting or more experienced, we tailor the sessions to your pace and goals.</p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-  <div class="faq-question" onclick="toggleFaq(this)">
-    <span>Do you offer personal training?</span>
-    <i class="fas fa-plus faq-icon"></i>
-  </div>
-  <div class="faq-answer">
-    <p>At Grip & Grab, you don't need a separate personal training session — because every group session here already feels like one. Our coaches build every workout around your specific goals, movement patterns, and progress. You're never just following a generic routine — each session is tailored, hands-on, and focused on you. Whether it's strength, mobility, pain management, or skill development, you get the same level of attention and care in every class.</p>
-  </div>
-</div>
-            <!-- <div class="faq-item">
-              <div class="faq-question" onclick="toggleFaq(this)">
-                <span>Can I try a session before joining?</span>
-                <i class="fas fa-plus faq-icon"></i>
-              </div>
-              <div class="faq-answer">
-                <p>Absolutely! We offer a free trial session so you can experience our training style and community before committing.</p>
-                <div class="faq-buttons">
-                  
-                </div>
-              </div>
-            </div> -->
-            <!-- <a href="https://wa.me/9971250050?text=Hi%2C%20I%20want%20a%20trial%20session" target="_blank" class="faq-btn trial-btn">
-                    <i class="fab fa-whatsapp"></i>
-                    Get a Free Trial Session
-                  </a> -->
-
-            <div class="faq-item">
-              <div class="faq-question" onclick="toggleFaq(this)">
-                <span>What is your membership pricing?</span>
-                <i class="fas fa-plus faq-icon"></i>
-              </div>
-              <div class="faq-answer">
-                <p>Our pricing plans are designed to offer great value. <a href="#pricing" onclick="scrollToSection('pricing')" class="location-link">See our pricing</a> to find the plan that suits you best.</p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <div class="faq-question" onclick="toggleFaq(this)">
-                <span>What are your gym hours and location?</span>
-                <i class="fas fa-plus faq-icon"></i>
-              </div>
-              <div class="faq-answer">
-                <p>We have two locations with flexible timings:</p>
-                <ul>
-                  <li><strong><a href="https://maps.app.goo.gl/J3rfKoqepiDsr1QW9" target="_blank" class="location-link">Lajpat Nagar</a>:</strong> 7 AM – 12:30 PM, 5 PM – 9:30 PM</li>
-                  <li><strong><a href="https://maps.app.goo.gl/nZE5xFQWnohzjvSE6" target="_blank" class="location-link">Saket</a>:</strong> 7:30 AM – 11 AM, 5 PM – 9:00 PM</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <div class="faq-question" onclick="toggleFaq(this)">
-                <span>How can I join Grip&amp;Grab?</span>
-                <i class="fas fa-plus faq-icon"></i>
-              </div>
-              <div class="faq-answer">
-                <p>Joining is easy! Pick your plan and complete your booking in under 2 minutes.</p>
-                <div class="faq-buttons">
-                  <a href="tel:+917827373852" class="faq-btn whatsapp-btn">
-    <i class="fas fa-phone"></i>
-    Call Us
-</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- <div class="faq-item">
-              <div class="faq-question" onclick="toggleFaq(this)">
-                <span>Do you offer personal training?</span>
-                <i class="fas fa-plus faq-icon"></i>
-              </div>
-              <div class="faq-answer">
-                <p>Yes we do offer personal-training, for more details check <a href="https://haristhenics.com/?open=consultation#pricing-section" style="color: #7C9CB5; text-decoration: underline;">Personal Training and Consultation</a></p>
-              </div>
-            </div> -->
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer Section -->
-  <section class="footer" id="contact">
-    <div class="main-footer-text">
-      <h3>Are you ready</h3>
-      <h3>to&nbsp;<span class="highlight">join&nbsp;</span>us</h3>
-    </div>
-
-    <div class="footer-content">
-      <button class="joinus fbtn" data-membership-trigger type="button">
-        <i class="fas fa-bolt"></i>
-        Join Grip&amp;Grab
-      </button>
-
-      <button class="call-us fbtn" data-paid-trial-trigger type="button">
-        <i class="fas fa-calendar-check"></i>
-        Book Trial Class
-      </button>
-
-        <!-- Workshop CTA Button -->
-    <!-- <a href="https://www.haristhenics.com/?open=#pricing-section" class="fbtn joinus" style="background: linear-gradient(135deg, #ff6b6b, #f7d794); color: #000; margin-bottom: 30px; display: inline-block; text-decoration: none;">
-        <i class="fas fa-users"></i> join Our <br> Weekend Class / Workshops
-    </a> -->
-
-
-      <!-- Map Section -->
-      <div class="map-section">
-        <h4>Visit Grip&Grab </h4>
-        <div class="map-container">
-          <div class="map-location">
-            <div class="map-info">
-              <h5>Lajpat Nagar</h5>
-              <p>7 AM – 12:30 PM , 5 PM – 9:30 PM</p>
-              <a href="https://maps.app.goo.gl/TGhC4Rz3XW65J5s18" target="_blank" class="map-btn">
-                <i class="fas fa-map-marker-alt"></i>
-                Get Directions
-              </a>
-            </div>
-          </div>
-          <div class="map-location">
-            <div class="map-info">
-              <h5>Saket</h5>
-              <p>7:30 AM – 11 AM, 5 PM – 9:00 PM</p>
-              <a href="https://maps.app.goo.gl/agrpCqbk3xc4wn9q7" target="_blank" class="map-btn">
-                <i class="fas fa-map-marker-alt"></i>
-                Get Directions
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="socials">
-        <a href="https://www.instagram.com/gripandgrab/?hl=en" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.youtube.com/@haristhenics06" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-        <a href="https://www.facebook.com/gripngrab" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-      </div>
-
-<p class="footer-copyright"><a href="/terms.html" style="color:inherit;text-decoration:underline">Terms &amp; Conditions</a> &nbsp;|&nbsp; © HS FutureWorld 2026. All Rights Reserved.</p>
-    </div>
-  </section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- <!-- ============================================
-     GRIP AND GRAB - WORKSHOP SECTION
-     Isolated Component with gmw- prefix
-     ============================================
-
-<section class="gmw-workshop-section" id="gmwWorkshopSection">
-  <div class="gmw-section-header">
-    <h1 class="gmw-section-title">MOVEMENT MASTERY WORKSHOPS</h1>
-    <p class="gmw-section-subtitle">Learn. Move. Transform.</p>
-  </div>
-
-  <div class="gmw-workshop-container">
-    
-    <div class="gmw-video-wrapper">
-      <iframe 
-        class="gmw-video-iframe"
-        src="https://www.youtube.com/embed/SSnNFt_CqLc?rel=0&modestbranding=1" 
-        title="Lower Back Pain Workshop Preview"
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen>
-      </iframe>
-    </div>
-
-    <div class="gmw-content-wrapper">
-      <div class="gmw-content-inner">
-        <h2 class="gmw-workshop-title">Tired of Lower Back Pain?</h2>
-        
-        <p class="gmw-workshop-description">
-          Join our comprehensive <strong>Lower Back Pain Workshop</strong> and discover evidence-based movement strategies to alleviate discomfort and build lasting strength. This hands-on session will guide you through proper movement mechanics, mobility exercises, and strengthening techniques specifically designed for lower back health.
-          <br><br>
-          <strong>Workshop Details:</strong><br>
-          📅 <strong>Date:</strong> 15th November 2025<br>
-          📍 <strong>Location:</strong> Delhi, Saket<br>
-          ⏰ <strong>Time:</strong> 11:00 AM - 2:00 PM<br>
-          💰 <strong>Registration Fee:</strong> ₹499 only<br>
-          <br>
-          Limited seats available. Secure your spot today and take the first step toward a pain-free life!
-        </p>
-
-        <button class="gmw-cta-button" id="gmwRegisterBtn" aria-label="Register for workshop">
-          Register Now
-        </button>
-      </div>
-    </div>
-
+  <!-- ===== Meet the coaches (Bambu coach grid). Photos are placeholders until real ones arrive ===== -->
+<section class="bh-section bh-section-top" id="coaches" hidden style="display:none">
+  <div class="bh-section-head"><div class="bh-head-stack"><h2 class="gg-h2">Meet the coaches</h2><p class="bh-muted">Our team brings the energy, support and know-how to every session.</p></div></div>
+  <div class="bh-coach-grid gg-coach-grid">
+    <div class="bh-coach-card"><img src="new-design/assets/coaches/coach-1.jpeg" alt="Harish, coach at Grip&amp;Grab" class="bh-coach-img" loading="lazy"><div class="bh-coach-name">Harish</div><div class="bh-coach-role">Coach</div></div>
+    <div class="bh-coach-card"><img src="new-design/assets/coaches/coach-2.jpeg" alt="Abhay, coach at Grip&amp;Grab" class="bh-coach-img" loading="lazy"><div class="bh-coach-name">Abhay</div><div class="bh-coach-role">Coach</div></div>
+    <div class="bh-coach-card"><img src="new-design/assets/coaches/coach-3.jpeg" alt="Ankit, coach at Grip&amp;Grab" class="bh-coach-img" loading="lazy"><div class="bh-coach-name">Ankit</div><div class="bh-coach-role">Coach</div></div>
+    <div class="bh-coach-card"><img src="new-design/assets/coaches/coach-4.jpeg" alt="Nitish, coach at Grip&amp;Grab" class="bh-coach-img" loading="lazy"><div class="bh-coach-name">Nitish</div><div class="bh-coach-role">Coach</div></div>
+    <div class="bh-coach-card"><img src="new-design/assets/coaches/coach-5.jpeg" alt="Mohit, coach at Grip&amp;Grab" class="bh-coach-img" loading="lazy"><div class="bh-coach-name">Mohit</div><div class="bh-coach-role">Coach</div></div>
+    <div class="bh-coach-card"><img src="new-design/assets/coaches/coach-6.jpeg" alt="Sabhya, coach at Grip&amp;Grab" class="bh-coach-img" loading="lazy"><div class="bh-coach-name">Sabhya</div><div class="bh-coach-role">Coach</div></div>
   </div>
 </section>
 
-<div class="gmw-modal" id="gmwModal" role="dialog" aria-modal="true" aria-labelledby="gmwModalTitle">
-  <div class="gmw-modal-overlay" id="gmwModalOverlay"></div>
-  
-  <div class="gmw-modal-container">
-    <button class="gmw-modal-close" id="gmwModalClose" aria-label="Close modal">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
+<!-- ===== Train with Haristhenics (Bambu band) ===== -->
+<section class="bh-band-wrap" id="premium-training"><div class="bh-band"><div class="bh-band-copy">
+  <div class="bh-eyebrow">TRAIN WITH HARISTHENICS</div>
+  <h2 class="bh-h2-band">Get Personalised Training</h2>
+  <p class="bh-band-text bh-band-text-long">Specialized in pain management and better movement. Harish Sharma will personally help you overcome pain and move better. Personalized to your goals, not 1-on-1 personal training.</p>
+  <p class="bh-band-text bh-band-text-short">Harish Sharma will personally help you overcome pain and move better. Personalized, not 1-on-1.</p>
+  <p class="bh-band-price">&#8377;18,000 a month, inclusive of all taxes. Limited spots.</p>
+  <div class="bh-btn-row bh-btn-row-band"><button type="button" class="bh-btn bh-btn-light" data-harish-trigger>Join the Program</button></div>
+</div><img src="harish bhaiya_.png" alt="Train with Haristhenics" class="bh-band-img" style="object-fit:contain;background:#000" loading="lazy"></div></section>
 
-    <div class="gmw-modal-header">
-      <h3 class="gmw-modal-title" id="gmwModalTitle">Workshop Registration</h3>
-      <p class="gmw-modal-subtitle">Lower Back Pain Workshop</p>
+<!-- Pricing Section -->
+  <section class="pr-sec" id="pricing">
+  <div class="pr-wrap">
+    <div class="pr-head">
+      <div class="pr-eyebrow">Memberships</div>
+      <h2 class="gg-h2">Choose Your Plan</h2>
+      <p class="gg-body">Flexible membership options designed to fit your fitness journey and budget.</p>
     </div>
 
-    <form class="gmw-form" id="gmwRegistrationForm" novalidate>
-      
-      <div class="gmw-form-group">
-        <label for="gmwFirstName" class="gmw-form-label">First Name</label>
-        <input 
-          type="text" 
-          id="gmwFirstName" 
-          name="firstName"
-          class="gmw-form-input" 
-          placeholder="Enter your first name"
-          required
-          autocomplete="given-name"
-        >
-        <span class="gmw-form-error" id="gmwFirstNameError"></span>
+    <div class="pr-callout">
+      <div class="pr-callout__icon">i</div>
+      <div>
+        <p class="pr-callout__title">One membership, two centers</p>
+        <p class="pr-callout__text">Every plan includes access to both <a href="https://maps.app.goo.gl/J3rfKoqepiDsr1QW9" target="_blank" rel="noopener">Lajpat Nagar</a> and <a href="https://maps.app.goo.gl/nZE5xFQWnohzjvSE6" target="_blank" rel="noopener">Saket</a>, subject to availability. Train at whichever suits your day.</p>
       </div>
-
-      <div class="gmw-form-group">
-        <label for="gmwLastName" class="gmw-form-label">Last Name</label>
-        <input 
-          type="text" 
-          id="gmwLastName" 
-          name="lastName"
-          class="gmw-form-input" 
-          placeholder="Enter your last name"
-          required
-          autocomplete="family-name"
-        >
-        <span class="gmw-form-error" id="gmwLastNameError"></span>
-      </div>
-
-      <div class="gmw-form-group">
-        <label for="gmwEmail" class="gmw-form-label">Email Address</label>
-        <input 
-          type="email" 
-          id="gmwEmail" 
-          name="email"
-          class="gmw-form-input" 
-          placeholder="your.email@example.com"
-          required
-          autocomplete="email"
-        >
-        <span class="gmw-form-error" id="gmwEmailError"></span>
-      </div>
-
-      <div class="gmw-form-group">
-        <label for="gmwPhone" class="gmw-form-label">Phone Number</label>
-        <input 
-          type="tel" 
-          id="gmwPhone" 
-          name="phone"
-          class="gmw-form-input" 
-          placeholder="+91 98765 43210"
-          required
-          autocomplete="tel"
-          pattern="[0-9+\s-]+"
-        >
-        <span class="gmw-form-error" id="gmwPhoneError"></span>
-      </div>
-
-      <div class="gmw-form-group">
-        <label for="gmwWorkshopDate" class="gmw-form-label">Workshop Date</label>
-        <select 
-          id="gmwWorkshopDate" 
-          name="workshopDate"
-          class="gmw-form-select" 
-          required
-        >
-          <option value="">Select a workshop date</option>
-          <option value="15th November 2025 - Delhi, Saket">15th November 2025 - Delhi, Saket</option>
-        </select>
-        <span class="gmw-form-error" id="gmwWorkshopDateError"></span>
-      </div>
-
-      <div class="gmw-form-checkbox-group">
-        <input 
-          type="checkbox" 
-          id="gmwTerms" 
-          name="terms"
-          class="gmw-form-checkbox"
-          required
-        >
-        <label for="gmwTerms" class="gmw-form-checkbox-label">
-          I agree to the <a href="#" class="gmw-form-link">terms and conditions</a>
-        </label>
-        <span class="gmw-form-error" id="gmwTermsError"></span>
-      </div>
-
-      <button type="submit" class="gmw-form-submit" id="gmwSubmitBtn">
-        Confirm Registration - ₹499
-      </button>
-
-      <p class="gmw-form-info">
-        By registering, you'll receive a confirmation email with workshop details and venue information.
-      </p>
-
-    </form>
-
-    <div class="gmw-success-message" id="gmwSuccessMessage">
-      <div class="gmw-success-icon">
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="M8 12l2 2 4-4"></path>
-        </svg>
-      </div>
-      <h4 class="gmw-success-title">Registration Successful!</h4>
-      <p class="gmw-success-text">
-        Thank you for registering! A confirmation email with workshop details has been sent to your email address.
-      </p>
-      <button class="gmw-success-button" id="gmwSuccessClose">Close</button>
     </div>
 
+    <div class="pr-plans">
+      <!-- Membership: duration tabs live inside the card -->
+      <div class="pr-plan pr-plan--feature" id="prMember" data-sel="1m">
+        <div class="pr-tag">Core membership</div>
+        <h3 class="pr-name">Membership</h3>
+        <p class="pr-desc">Coach-led training at both centers: calisthenics, weights, mobility and rehab.</p>
+        <div class="pr-tabs" role="tablist" aria-label="Membership duration">
+          <button type="button" class="pr-tab" data-k="1m">Monthly</button>
+          <button type="button" class="pr-tab" data-k="3m">Quarterly</button>
+          <button type="button" class="pr-tab" data-k="6m">Half Yearly</button>
+          <button type="button" class="pr-tab" data-k="12m">Yearly</button>
+        </div>
+        <div class="pr-v pr-v--1m"><div class="pr-price">&#8377;12,000</div><div class="pr-per">Per month</div></div>
+        <div class="pr-v pr-v--3m"><div class="pr-price">&#8377;26,000</div><div class="pr-per">3 months. Save &#8377;10,000</div></div>
+        <div class="pr-v pr-v--6m"><div class="pr-price">&#8377;44,000</div><div class="pr-per">6 months. Save &#8377;28,000</div></div>
+        <div class="pr-v pr-v--12m"><div class="pr-price">&#8377;72,000</div><div class="pr-per">12 months. Save &#8377;72,000</div></div>
+        <div class="pr-list">
+          <div class="pr-li">&#10003; Coach-led sessions</div>
+          <div class="pr-li">&#10003; Personalized to your goals, not 1-on-1</div>
+          <div class="pr-li">&#10003; Lajpat Nagar and Saket access</div>
+          <div class="pr-li">&#10003; Flexible timings</div>
+        </div>
+        <p class="pr-note">Inclusive of all taxes</p>
+        <button type="button" class="pr-btn pr-btn--dark" data-membership-trigger>Join Now</button>
+      </div>
+
+      <div class="pr-plan">
+        <div class="pr-media" data-pr-video><video src="new-design/assets/video/kids.mp4" muted loop playsinline preload="metadata" poster="new-design/assets/photos/kids-poster.jpg"></video><button type="button" class="pr-media-btn" aria-label="Play video"></button></div>
+        <div class="pr-row"><h3 class="pr-name">Kids Fitness</h3><div class="pr-row-price">&#8377;6,000<span class="pr-row-per">/mo</span></div></div>
+        <p class="pr-desc"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Mon, Wed, Fri &middot; 4&ndash;6 PM &middot; inclusive of all taxes.</p>
+        <button type="button" class="pr-btn pr-btn--light" data-kids-trigger>Enrol your child</button>
+      </div>
+
+      <div class="pr-plan">
+        <div class="pr-media" data-pr-video><video src="new-design/assets/video/trial.mp4" muted loop playsinline preload="metadata" poster="new-design/assets/photos/trial-poster.jpg"></video><button type="button" class="pr-media-btn" aria-label="Play video"></button></div>
+        <div class="pr-row"><h3 class="pr-name">Trial Class</h3><div class="pr-row-price" id="prTrialPrice">&#8377;2,000</div></div>
+        <p class="pr-note">Inclusive of all taxes</p>
+        <p class="pr-desc">Meet the coaches, one session, before you commit.</p>
+        <button type="button" class="pr-btn pr-btn--light" data-paid-trial-trigger>Book trial class</button>
+      </div>
+
+      <div class="pr-plan">
+        <div class="pr-media" data-pr-video><video src="new-design/assets/video/daypass.mp4" muted loop playsinline preload="metadata" poster="new-design/assets/photos/daypass-poster.jpg"></video><button type="button" class="pr-media-btn" aria-label="Play video"></button></div>
+        <div class="pr-row"><h3 class="pr-name">Day Pass</h3><div class="pr-row-price">&#8377;1,000</div></div>
+        <p class="pr-note">Inclusive of all taxes</p>
+        <p class="pr-desc">Train solo, any day Monday to Saturday.</p>
+        <button type="button" class="pr-btn pr-btn--light" data-daypass-trigger>Get day pass</button>
+      </div>
+
+
+      <div class="pr-plan">
+        <div class="pr-media" data-pr-video><video src="new-design/assets/video/bookclass.mp4" muted loop playsinline preload="metadata" poster="new-design/assets/photos/bookclass-poster.jpg"></video><button type="button" class="pr-media-btn" aria-label="Play video"></button></div>
+        <div class="pr-row"><h3 class="pr-name">Book a Class</h3><div class="pr-row-price">&#8377;1,000</div></div>
+        <p class="pr-note">Inclusive of all taxes</p>
+        <p class="pr-desc">Cross-Fit, Calisthenics, Yoga &amp; more. Pick a day and a class.</p>
+        <button type="button" class="pr-btn pr-btn--light" data-class-schedule-trigger>Book a class</button>
+        <a href="classes-schedule.html" class="bh-inline" style="display:block;text-align:center;margin-top:10px;font-size:14px;">See classes &amp; schedule</a>
+      </div>
+    </div>
   </div>
-</div>
+  <script>
+    (function () {
+      var card = document.getElementById('prMember');
+      function sel(k) {
+        card.setAttribute('data-sel', k);
+        card.querySelectorAll('.pr-tab').forEach(function (t) {
+          t.classList.toggle('is-on', t.getAttribute('data-k') === k);
+          t.setAttribute('aria-selected', t.getAttribute('data-k') === k ? 'true' : 'false');
+        });
+      }
+      card.querySelectorAll('.pr-tab').forEach(function (t) {
+        t.addEventListener('click', function () { sel(t.getAttribute('data-k')); });
+      });
+      sel('1m');
+      /* trial price follows the live price when the site loads it */
+      var tries = 0, iv = setInterval(function () {
+        var p = window.GNG_PRICING && window.GNG_PRICING.trialAmountPaise;
+        if (p) { document.getElementById('prTrialPrice').textContent = '\u20B9' + (p / 100).toLocaleString('en-IN'); clearInterval(iv); }
+        if (++tries > 20) clearInterval(iv);
+      }, 500);
+    })();
+  </script>
+</section>
+<!-- ===== What members say ===== -->
+<section class="bh-sand" id="testimonials"><div class="bh-dark-inner">
+  <div class="bh-section-head"><h2 class="gg-h2">What members say</h2><a href="https://www.google.com/maps/place/Grip%26Grab+Fitness/@28.5736719,77.238414,17z/data=!3m1!4b1!4m6!3m5!1s0x390ce3b8fc6867db:0x676b25f713a2cc76!8m2!3d28.5736719!4d77.238414!16s%2Fg%2F11t31327fv?entry=ttu&g_ep=EgoyMDI1MTAyMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="bh-rating-link" id="ggReviewLink" data-reviews-api="/api/google-reviews"><span id="ggReviewCount"></span>See what people say about us on Google</a></div>
+  <div class="bh-grid-3">
+    <div class="bh-quote">
+      <video class="gg-quote-video" src="./video/shubamsir.mp4#t=0.6" controls playsinline preload="metadata"></video>
+      <p class="bh-quote-text">&ldquo;Grip&amp;Grab completely changed my fitness game. The personalized approach and community support made all the difference in achieving my goals.&rdquo;</p>
+      <div class="bh-quote-name">Shubam &middot; 5 stars</div>
+    </div>
+    <div class="bh-quote">
+      <video class="gg-quote-video" src="./video/shrishtifinal.mp4#t=0.6" controls playsinline preload="metadata"></video>
+      <p class="bh-quote-text">&ldquo;Personalized training and amazing results! The coaches here really understand how to push you while keeping safety as the priority.&rdquo;</p>
+      <div class="bh-quote-name">Shrishti &middot; 5 stars</div>
+    </div>
+    <div class="bh-quote">
+      <video class="gg-quote-video" src="./video/anuradhamamintro.mp4#t=0.6" controls playsinline preload="metadata"></video>
+      <p class="bh-quote-text">&ldquo;I finally stuck to a routine. These guys are pros! The combination of different training styles keeps things interesting and effective.&rdquo;</p>
+      <div class="bh-quote-name">Anuradha &middot; 5 stars</div>
+    </div>
+  </div>
+</div></section>
 
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
- -->
+<!-- ===== FAQ ===== -->
+<section class="bh-section bh-section-top" id="faq">
+  <div class="bh-section-head"><div class="bh-head-stack"><h2 class="gg-h2">How can we help you?</h2><p class="bh-muted">Find answers to your questions here. If you don't find what you're looking for, reach out to us directly or visit the gym.</p></div><a href="tel:+918076911812" class="bh-btn bh-btn-outline-dark has-call-icon"><svg class="call-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call us</a></div>
+  <div class="gg-faq-grid">
+    <div class="bh-note gg-faq-item"><button type="button" class="gg-faq-q"><h3 class="bh-h4">I'm a beginner. Will I be able to do these workouts?</h3><span class="gg-faq-icon"></span></button><div class="gg-faq-a"><p class="bh-muted">Yes! Our workouts are designed for all levels. Whether you're just starting or more experienced, we tailor the sessions to your pace and goals.</p></div></div>
+    <div class="bh-note gg-faq-item"><button type="button" class="gg-faq-q"><h3 class="bh-h4">Do you offer personalized training?</h3><span class="gg-faq-icon"></span></button><div class="gg-faq-a"><p class="bh-muted">At Grip&amp;Grab, every group session already feels personalized. Our coaches build every workout around your specific goals, movement patterns and progress, so you are never just following a generic plan. Our sessions are personalized to your goals, not 1-on-1 personal training.</p></div></div>
+    <div class="bh-note gg-faq-item"><button type="button" class="gg-faq-q"><h3 class="bh-h4">What is your membership pricing?</h3><span class="gg-faq-icon"></span></button><div class="gg-faq-a"><p class="bh-muted">Our pricing plans are designed to offer great value. <a href="#pricing" class="bh-inline">See our pricing</a> to find the plan that suits you best.</p></div></div>
+    <div class="bh-note gg-faq-item"><button type="button" class="gg-faq-q"><h3 class="bh-h4">What are your gym hours and location?</h3><span class="gg-faq-icon"></span></button><div class="gg-faq-a"><p class="bh-muted">We have two locations with flexible timings. <b><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Lajpat Nagar:</b> <svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>7 AM to 12:30 PM, 5 PM to 9:30 PM. <b><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Saket:</b> <svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>7:30 AM to 11 AM, 5 PM to 9:00 PM.</p></div></div>
+    <div class="bh-note gg-faq-item"><button type="button" class="gg-faq-q"><h3 class="bh-h4">How can I join Grip&amp;Grab?</h3><span class="gg-faq-icon"></span></button><div class="gg-faq-a"><p class="bh-muted">Joining is easy! Pick your plan and complete your booking in under 2 minutes, or call us and we will help you.</p></div></div>
+  </div>
+  <div class="cs-cta-row"><a class="bh-btn bh-btn-light" href="classes-schedule.html">Classes &amp; Schedule</a></div>
+</section>
+<script>
+(function () {
+  document.querySelectorAll('.gg-faq-item').forEach(function (item) {
+    item.querySelector('.gg-faq-q').addEventListener('click', function () {
+      var open = item.classList.contains('gg-faq-item--open');
+      document.querySelectorAll('.gg-faq-item--open').forEach(function (o) { o.classList.remove('gg-faq-item--open'); });
+      if (!open) item.classList.add('gg-faq-item--open');
+    });
+  });
+})();
+</script>
 
-<!-- FREE TRIAL MODAL - Add before </body> -->
+<!-- ===== Visit ===== -->
+<section id="visit" class="bh-visit"><div class="bh-visit-copy">
+  <h2 class="gg-h2">Plan your first visit</h2>
+  <div class="bh-note"><h3 class="bh-h4">Try a class first</h3><p class="bh-muted">Experience our training and meet the coaches before you commit. Pick your center and your slot.</p><div class="bh-btn-row bh-btn-row-tight"><button type="button" class="bh-btn bh-btn-dark" data-paid-trial-trigger>Book trial class</button></div></div>
+  <div class="bh-hours">
+    <div>
+      <h3 class="bh-h5 bh-hours-name">
+        <a href="https://maps.app.goo.gl/TGhC4Rz3XW65J5s18" target="_blank" rel="noopener" class="bh-hours-link"><svg class="bh-pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Lajpat Nagar</a>
+        <span class="bh-hours-clock" tabindex="0" role="button" aria-label="Show Lajpat Nagar timings"><svg class="bh-clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="bh-hours-tip">7 AM to 12:30 PM<br>5 PM to 9:30 PM</span></span>
+      </h3>
+    </div>
+    <div>
+      <h3 class="bh-h5 bh-hours-name">
+        <a href="https://maps.app.goo.gl/agrpCqbk3xc4wn9q7" target="_blank" rel="noopener" class="bh-hours-link"><svg class="bh-pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Saket</a>
+        <span class="bh-hours-clock" tabindex="0" role="button" aria-label="Show Saket timings"><svg class="bh-clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="bh-hours-tip">7:30 AM to 11 AM<br>5 PM to 9:00 PM</span></span>
+      </h3>
+    </div>
+  </div>
+  <div class="bh-btn-row bh-btn-row-tight"><a href="https://maps.app.goo.gl/TGhC4Rz3XW65J5s18" target="_blank" rel="noopener" class="bh-btn bh-btn-dark"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Lajpat Nagar directions</a><a href="https://maps.app.goo.gl/agrpCqbk3xc4wn9q7" target="_blank" rel="noopener" class="bh-btn bh-btn-outline-dark"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Saket directions</a></div>
+</div><img src="new-design/assets/photos/group.jpg" alt="The Grip&amp;Grab community" style="object-position:center 55%" class="bh-visit-img" loading="lazy"></section>
+
+<!-- ===== Closing CTA ===== -->
+<section class="bh-close-wrap"><div class="bh-close"><img src="new-design/assets/photos/group.jpg" alt="Grip&amp;Grab community after a class" style="object-position:center 55%" class="bh-close-img" loading="lazy"><div class="bh-close-shade"></div><div class="bh-close-copy">
+  <h2 class="bh-display">Ready to join us?</h2>
+  <p class="bh-close-text">Move better. Live stronger. Start with a trial class or pick your plan.</p>
+  <div class="bh-btn-row"><button type="button" class="bh-btn bh-btn-light" data-membership-trigger>Join Grip&amp;Grab</button><button type="button" class="bh-btn bh-btn-outline-light" data-paid-trial-trigger>Book trial class</button></div>
+</div></div></section>
+
+<!-- ===== Footer (Bambu footer) ===== -->
+<footer class="footer bf-footer bf-wrap" id="contact"><div class="bf-inner">
+  <div class="bf-top">
+    <div class="bf-brand"><a href="#home" class="bf-logo-link"><img src="./images/g&g logo.png" alt="Grip&amp;Grab" class="bf-logo"></a><p class="bf-tagline">Transforming lives through movement. Lajpat Nagar and Saket, Delhi.</p></div>
+    <div class="bf-ctas"><a href="#pricing" class="bf-btn-desktop">Membership</a><a href="tel:+918076911812" class="bf-btn bf-btn-outline has-call-icon"><svg class="call-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call us</a></div>
+  </div>
+  <div class="bf-cols">
+    <div class="bf-col-desktop"><h3 class="bf-col-title">Explore</h3><a href="#how-it-works" class="bf-link">About us</a><a href="#pricing" class="bf-link">Membership</a><a href="classes-schedule.html" class="bf-link">Classes &amp; Schedule</a><a href="#testimonials" class="bf-link">Reviews</a><a href="#faq" class="bf-link">FAQ</a></div>
+    <div class="bf-col-desktop"><h3 class="bf-col-title">Centers</h3><a href="https://maps.app.goo.gl/TGhC4Rz3XW65J5s18" target="_blank" rel="noopener" class="bf-link"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Lajpat Nagar</a><a href="https://maps.app.goo.gl/agrpCqbk3xc4wn9q7" target="_blank" rel="noopener" class="bf-link"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Saket</a></div>
+    <div class="bf-col"><h3 class="bf-col-title">Visit</h3><a href="#visit" class="bf-link"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Timings &amp; directions</a><div class="bf-mobile-pills"><a href="https://www.instagram.com/gripandgrab/?hl=en" target="_blank" rel="noopener" class="bf-pill">Instagram</a><a href="https://www.youtube.com/@haristhenics06" target="_blank" rel="noopener" class="bf-pill">YouTube</a></div></div>
+    <div class="bf-col-desktop"><h3 class="bf-col-title">Contact</h3><a href="tel:+918076911812" class="bf-link bf-link-phone"><svg class="bf-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call now</a><a href="https://www.instagram.com/gripandgrab/?hl=en" target="_blank" rel="noopener" class="bf-link">Instagram</a><a href="https://www.youtube.com/@haristhenics06" target="_blank" rel="noopener" class="bf-link">YouTube</a><a href="https://www.facebook.com/gripngrab" target="_blank" rel="noopener" class="bf-link">Facebook</a></div>
+  </div>
+  <div class="bf-bottom"><p class="bf-small">&copy; HS FutureWorld 2026. All Rights Reserved.</p><a href="/terms.html" class="bf-small bf-link">Terms &amp; Conditions</a></div>
+</div></footer>
+<script>
+(function () {
+  document.querySelectorAll('.bh-hours-clock').forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = c.classList.contains('gg-tip-open');
+      document.querySelectorAll('.gg-tip-open').forEach(function (o) { o.classList.remove('gg-tip-open'); });
+      if (!open) c.classList.add('gg-tip-open');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.bh-hours-clock')) {
+      document.querySelectorAll('.gg-tip-open').forEach(function (o) { o.classList.remove('gg-tip-open'); });
+    }
+  });
+})();
+/* Pricing-card / approach-frame videos: hidden native controls, one play/pause button */
+(function () {
+  document.querySelectorAll('[data-pr-video]').forEach(function (wrap) {
+    var v = wrap.querySelector('video');
+    var btn = wrap.querySelector('.pr-media-btn');
+    if (!v || !btn) return;
+    var hideTimer = null;
+    function hideBtn() { if (!v.paused) wrap.classList.add('pr-media--idle'); }
+    function showBtn() { wrap.classList.remove('pr-media--idle'); clearTimeout(hideTimer); if (!v.paused) hideTimer = setTimeout(hideBtn, 2500); }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (v.paused) { v.play(); } else { v.pause(); }
+    });
+    /* while playing the button hides; a tap on the video brings it back for a moment */
+    wrap.addEventListener('click', function () { if (!v.paused && wrap.classList.contains('pr-media--idle')) showBtn(); });
+    v.addEventListener('play', function () { btn.classList.add('pr-media-btn--playing'); btn.setAttribute('aria-label', 'Pause video'); clearTimeout(hideTimer); hideTimer = setTimeout(hideBtn, 1200); });
+    v.addEventListener('pause', function () { btn.classList.remove('pr-media-btn--playing'); btn.setAttribute('aria-label', 'Play video'); wrap.classList.remove('pr-media--idle'); clearTimeout(hideTimer); });
+  });
+})();
+/* Experience tiles (phone only): real text truncation, "Read more"/"Read less" sits right after the text */
+(function () {
+  var LIMIT = 34;
+  var state = {}; // per-wrap expanded flag, keyed by index
+
+  function render(wrap, i) {
+    var desc = wrap.querySelector('.bh-muted');
+    if (!desc.dataset.full) desc.dataset.full = desc.textContent.trim();
+    var full = desc.dataset.full;
+    var oldLink = wrap.querySelector('.bh-read-more');
+    if (oldLink) oldLink.remove();
+
+    if (window.innerWidth > 767 || full.length <= LIMIT) {
+      desc.textContent = full;
+      return;
+    }
+    var expanded = !!state[i];
+    var link = document.createElement('a');
+    link.href = '#';
+    link.className = 'bh-read-more';
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      state[i] = !state[i];
+      render(wrap, i);
+    });
+    if (expanded) {
+      desc.textContent = full + ' ';
+      link.textContent = 'Read less';
+    } else {
+      desc.textContent = full.slice(0, LIMIT).replace(/\s+\S*$/, '') + '\u2026 ';
+      link.textContent = 'Read more';
+    }
+    wrap.appendChild(link);
+  }
+
+  function setup() {
+    document.querySelectorAll('.bh-tile-desc-wrap').forEach(function (wrap, i) { render(wrap, i); });
+  }
+  setup();
+  window.addEventListener('resize', setup);
+})();
+</script>
+
+
+<!-- FREE TRIAL MODAL - Add before 
+</body> -->
 <div class="trial-modal" id="trialModal" role="dialog" aria-modal="true" aria-labelledby="trialModalTitle">
   <div class="trial-modal__overlay" id="trialModalOverlay"></div>
   
@@ -1364,9 +917,38 @@ We're here to make sure your growth is sustainable, pain-free, and always exciti
 <script src="script.js"></script>
 <script src="./trial-paid.js"></script>
 <script src="./daypass.js"></script>
+<script src="new-design/js/class-schedule.js"></script>
 <script src="./terms-consent.js"></script>
 <script type="module" src="./slot-config.js"></script>
 <script type="module" src="./notify-leads.js"></script>
 
+<script>
+/* Live Google review count. Calls /api/google-reviews; if it is missing or fails, the plain link text stays (no made-up number). */
+document.addEventListener("DOMContentLoaded",function(){(function(){var l=document.getElementById('ggReviewLink');if(!l)return;
+fetch(l.getAttribute('data-reviews-api'),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+ if(!d||!d.count)return;var n=Number(d.count).toLocaleString('en-IN');
+ l.textContent=n+' reviews on Google'+(d.rating?' \u00b7 '+Number(d.rating).toFixed(1)+' \u2605':'');}).catch(function(){});})();});
+</script>
+
+<script>
+/* Our Approach: keeps scrolling slowly on its own, bounces back at each end.
+   Pauses only when the user touches/drags/wheels it. Cards near the middle are full size, side cards shrink a little. */
+document.addEventListener("DOMContentLoaded",function(){(function(){var c=document.querySelector('.gg-approach .timeline-container');if(!c)return;
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var paused=false,dir=1,resume=null,pos=c.scrollLeft,SPEED=0.6;
+function hold(){paused=true;clearTimeout(resume)}
+function release(){clearTimeout(resume);resume=setTimeout(function(){pos=c.scrollLeft;paused=false},2500)}
+['touchstart','pointerdown'].forEach(function(e){c.addEventListener(e,hold,{passive:true})});
+['touchend','pointerup','touchcancel'].forEach(function(e){c.addEventListener(e,release,{passive:true})});
+c.addEventListener('wheel',function(){hold();release()},{passive:true});
+function shrink(){var m=c.getBoundingClientRect(),cx=m.left+m.width/2;
+ c.querySelectorAll('.timeline-item').forEach(function(it){var r=it.getBoundingClientRect(),d=Math.min(Math.abs((r.left+r.width/2)-cx)/(m.width/2),1.2);
+  var k=it.querySelector('.timeline-content');if(k){k.style.setProperty('--s',(1-0.14*d).toFixed(3));k.style.setProperty('--o',(1-0.35*d).toFixed(3))}})}
+function frame(){var r=c.getBoundingClientRect(),on=r.bottom>0&&r.top<innerHeight;
+ if(on&&!paused&&!reduce){var max=c.scrollWidth-c.clientWidth;pos+=dir*SPEED;if(pos>=max){pos=max;dir=-1}else if(pos<=0){pos=0;dir=1}c.scrollLeft=pos}
+ else if(paused){pos=c.scrollLeft}
+ if(on)shrink();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);})();});
+</script>
 </body>
 </html>

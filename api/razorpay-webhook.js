@@ -140,6 +140,7 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         name, email, phone, dob, plan, planLabel,
         center, location: center, date, time,
+        className: notes.className || '',
         amount: amount,   /* send-email expects paise */
         paymentId,
         source: 'webhook',

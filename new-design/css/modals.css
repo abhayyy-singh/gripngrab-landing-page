@@ -1,0 +1,166 @@
+/* Popups (membership, kids, Harish, trial, day pass): Bambu look, CSS only.
+   Same markup, same fields, same JS. These rules sit on top of the styles each popup injects itself. */
+html body .mm-container,
+html body .km-container,
+html body .hm-container,
+html body .dpm-container,
+html body .ptm-container{
+  background:#111 !important; border:1px solid #262626 !important; color:#fff !important;
+  font-family:'Poppins',sans-serif !important; border-radius:28px 28px 0 0 !important;
+}
+@media (min-width:560px){
+html body .mm-container,
+html body .km-container,
+html body .hm-container,
+html body .dpm-container,
+html body .ptm-container{ border-radius:28px !important; }
+}
+html body .mm-backdrop,
+html body .km-backdrop,
+html body .hm-backdrop,
+html body .dpm-backdrop,
+html body .ptm-backdrop{ background:rgba(0,0,0,.78) !important; }
+html body .mm-submit,
+html body .mm-notify-btn,
+html body .mm-ready-btn,
+html body .km-submit,
+html body .km-notify-btn,
+html body .km-ready-btn,
+html body .hm-submit,
+html body .hm-notify-btn,
+html body .hm-ready-btn,
+html body .dpm-submit,
+html body .dpm-notify-btn,
+html body .dpm-ready-btn,
+html body .ptm-submit,
+html body .ptm-notify-btn,
+html body .ptm-ready-btn{
+  background:#fff !important; color:#000 !important; border:0 !important; border-radius:999px !important;
+  font:500 15px/1 'Poppins',sans-serif !important; letter-spacing:0 !important; text-transform:none !important;
+  min-height:52px; box-shadow:none !important;
+}
+html body .mm-submit:hover,
+html body .mm-notify-btn:hover,
+html body .mm-ready-btn:hover,
+html body .km-submit:hover,
+html body .km-notify-btn:hover,
+html body .km-ready-btn:hover,
+html body .hm-submit:hover,
+html body .hm-notify-btn:hover,
+html body .hm-ready-btn:hover,
+html body .dpm-submit:hover,
+html body .dpm-notify-btn:hover,
+html body .dpm-ready-btn:hover,
+html body .ptm-submit:hover,
+html body .ptm-notify-btn:hover,
+html body .ptm-ready-btn:hover{ background:#e6e6e6 !important; transform:none !important; }
+html body .mm-center-card--selected,
+html body .mm-plan--selected,
+html body .mm-plan-card--selected,
+html body .km-center-card--selected,
+html body .km-plan--selected,
+html body .km-plan-card--selected,
+html body .hm-center-card--selected,
+html body .hm-plan--selected,
+html body .hm-plan-card--selected,
+html body .dpm-center-card--selected,
+html body .dpm-plan--selected,
+html body .dpm-plan-card--selected,
+html body .ptm-center-card--selected,
+html body .ptm-plan--selected,
+html body .ptm-plan-card--selected{
+  border-color:#fff !important; background:rgba(255,255,255,.08) !important;
+}
+html body .mm-plan__price,
+html body .mm-plan-card__price,
+html body .km-plan__price,
+html body .km-plan-card__price,
+html body .hm-plan__price,
+html body .hm-plan-card__price,
+html body .dpm-plan__price,
+html body .dpm-plan-card__price,
+html body .ptm-plan__price,
+html body .ptm-plan-card__price{ color:#fff !important; }
+html body .mm-group label span,
+html body .km-group label span,
+html body .hm-group label span,
+html body .dpm-group label span,
+html body .ptm-group label span{ color:rgba(255,255,255,.6) !important; }
+html body .dpm-banner svg,
+html body .ptm-banner svg{ stroke:#fff !important; }
+html body .mm-full-icon,
+html body .km-full-icon,
+html body .hm-full-icon,
+html body .dpm-full-icon,
+html body .ptm-full-icon{ background:rgba(255,255,255,.06) !important; border-color:rgba(255,255,255,.2) !important; }
+html body .mm-group input,
+html body .mm-group select,
+html body .mm-group textarea,
+html body .km-group input,
+html body .km-group select,
+html body .km-group textarea,
+html body .hm-group input,
+html body .hm-group select,
+html body .hm-group textarea,
+html body .dpm-group input,
+html body .dpm-group select,
+html body .dpm-group textarea,
+html body .ptm-group input,
+html body .ptm-group select,
+html body .ptm-group textarea{
+  background:#1a1a1a !important; border:1px solid #262626 !important; border-radius:14px !important; color:#fff !important;
+  font-family:'Poppins',sans-serif !important;
+}
+html body .mm-group input:focus,
+html body .mm-group select:focus,
+html body .mm-group textarea:focus,
+html body .km-group input:focus,
+html body .km-group select:focus,
+html body .km-group textarea:focus,
+html body .hm-group input:focus,
+html body .hm-group select:focus,
+html body .hm-group textarea:focus,
+html body .dpm-group input:focus,
+html body .dpm-group select:focus,
+html body .dpm-group textarea:focus,
+html body .ptm-group input:focus,
+html body .ptm-group select:focus,
+html body .ptm-group textarea:focus{ outline:none !important; border-color:#fff !important; background:#1a1a1a !important; }
+/* Terms checkbox that terms-consent.js adds to every payment form */
+html body .tc-consent a{ color:#fff !important; }
+html body .tc-consent input{ accent-color:#fff !important; }
+
+/* ---- Leftover orange/gold from the popups' own CSS (hover, banners, plan cards, icons) ---- */
+html body .mm-center-card:hover,
+html body .km-center-card:hover,
+html body .hm-center-card:hover,
+html body .dpm-center-card:hover,
+html body .ptm-center-card:hover,
+html body .mm-plan:hover,
+html body .km-plan:hover{ border-color:rgba(255,255,255,.55) !important; background:rgba(255,255,255,.07) !important; }
+html body .mm-plan--popular{ border-color:rgba(255,255,255,.35) !important; }
+html body .km-plan-card,
+html body .hm-plan-card{ border-color:rgba(255,255,255,.3) !important; background:#161616 !important; }
+html body .dpm-banner,
+html body .ptm-banner{ background:rgba(255,255,255,.05) !important; border:1px solid #262626 !important; color:rgba(255,255,255,.75) !important; }
+html body .mm-full-icon,
+html body .km-full-icon,
+html body .hm-full-icon,
+html body .dpm-full-icon,
+html body .ptm-full-icon{ color:#fff !important; }
+html body .tc-consent a{ color:#fff !important; }
+
+/* ---- Bambu-style center cards: quiet, roomy, rounded ---- */
+html body .mm-center-card,
+html body .km-center-card,
+html body .hm-center-card,
+html body .dpm-center-card,
+html body .ptm-center-card{
+  background:#161616 !important; border:1px solid #262626 !important; border-radius:20px !important;
+  color:#fff !important; padding:26px 16px !important; transition:border-color .2s,background .2s !important;
+}
+html body .mm-center-card svg,
+html body .km-center-card svg,
+html body .hm-center-card svg,
+html body .dpm-center-card svg,
+html body .ptm-center-card svg{ stroke:#fff !important; color:#fff !important; }

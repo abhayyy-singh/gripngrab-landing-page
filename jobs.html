@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Work With Us — Grip&amp;Grab</title>
@@ -120,13 +122,17 @@
     .toast.success { border-color: rgba(74,222,128,0.35); color: #4ade80; }
     .toast.error   { border-color: rgba(255,107,107,0.35); color: #ff8a8a; }
   </style>
+  <link rel="stylesheet" href="new-design/css/bambu-components.css">
+  <link rel="stylesheet" href="new-design/css/pages.css">
 </head>
-<body>
+<body class="pg">
 
-<nav class="nav">
-  <a href="/" class="nav-brand">Grip&amp;Grab</a>
-  <a href="/" class="nav-back">← Back to site</a>
-</nav>
+<header class="pg-nav"><div class="pg-pill">
+  <a class="pg-logo" href="/" aria-label="Grip&amp;Grab home"><img src="./images/g&g logo.png" alt="Grip&amp;Grab"></a>
+  <nav class="pg-links"><a href="new-design/#pricing">Membership</a><a href="new-design/#testimonials">Reviews</a><a href="jobs.html">Jobs</a></nav>
+  <a class="pg-word" href="/">Grip&amp;Grab</a>
+  <a class="pg-join" href="/">Back to site</a>
+</div></header>
 
 <div class="hero">
   <div class="hero-tag">We're Hiring</div>
@@ -142,9 +148,13 @@
   </div>
 </div>
 
-<footer class="page-footer">
-  <a href="/">← gripandgrab.com</a>
-</footer>
+<footer class="bf-footer pg-footer"><div class="bf-inner">
+  <div class="bf-top">
+    <div class="bf-brand"><a href="/" class="bf-logo-link"><img src="./images/g&g logo.png" alt="Grip&amp;Grab" class="bf-logo"></a><p class="bf-tagline">Transforming lives through movement. Lajpat Nagar and Saket, Delhi.</p></div>
+    <div class="bf-ctas"><a href="new-design/#pricing" class="bf-btn-desktop">Membership</a><a href="tel:+918076911812" class="bf-btn bf-btn-outline has-call-icon"><svg class="call-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call us</a></div>
+  </div>
+  <div class="bf-bottom"><p class="bf-small">&copy; HS FutureWorld 2026. All Rights Reserved.</p><a href="terms.html" class="bf-small bf-link">Terms &amp; Conditions</a></div>
+</div></footer>
 
 <div class="toast" id="toast"></div>
 
@@ -162,7 +172,7 @@ const app = initializeApp(FIREBASE_CONFIG, 'gng-jobs');
 const db  = getFirestore(app);
 
 const JOBS = [
-  { id:'personal-trainer',  title:'Personal Trainer / Coach',    type:'fulltime',  typeLabel:'Full-time',  desc:'Lead group and one-on-one training sessions at our Saket and Lajpat Nagar centers.' },
+  { id:'personal-trainer',  title:'Coach',    type:'fulltime',  typeLabel:'Full-time',  desc:'Lead coach-led, personalized training sessions at our Saket and Lajpat Nagar centers.' },
   { id:'kids-coach',        title:'Kids Fitness Coach',          type:'parttime',  typeLabel:'Part-time',  desc:'Conduct fun, structured fitness programs for children aged 6–14.' },
   { id:'content-creator',   title:'Content Creator & Editor',    type:'freelance', typeLabel:'Freelance',  desc:'Create reels, edits, thumbnails, and social content for Grip&Grab and Haristhenics.' },
   { id:'front-desk',        title:'Front Desk & Operations',     type:'fulltime',  typeLabel:'Full-time',  desc:'Manage member check-ins, inquiries, and daily gym operations.' },

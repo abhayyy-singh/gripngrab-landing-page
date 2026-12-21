@@ -47,19 +47,25 @@ module.exports = async function handler(req, res) {
     quarterly:  'Quarterly — ₹26,000 (Inclusive of all taxes)',
     halfyearly: 'Half Yearly — ₹44,000 (Inclusive of all taxes)',
     yearly:     'Yearly — ₹72,000 (Inclusive of all taxes)',
-    trial:      'Trial Class — ₹2,000',
+    trial:      'Trial Class — ₹2,000 (Inclusive of all taxes)',
     'kids-monthly':    'Kids Monthly — ₹6,000 (Inclusive of all taxes)',
     'harish-monthly':  'Train with Haristhenics — Monthly Program (₹18,000, Inclusive of all taxes)',
     'harish-day':      'Train for a Day with Haristhenics — ₹2,000',
-    'day-pass':        'Day Pass — ₹1,000',
+    'day-pass':        'Day Pass — ₹1,000 (Inclusive of all taxes)',
   };
-  const planLabel = planLabels[plan] ?? plan;
+  /* class-slot bookings (Classes & Schedule page) send their own readable label, e.g. "Calisthenics — 8:00 AM" */
+  const planLabel = planLabels[plan] ?? ((plan === 'class-slot' && req.body.planLabel) ? req.body.planLabel : plan);
 
   /* ── Extra fields (trial sends location/date/time; membership sends center) ── */
   const center   = req.body.center   ?? '';
   const location = req.body.location ?? center;
-  const date     = req.body.date     ?? '';
+  /* class bookings send yyyy-mm-dd; show it as 'Monday, 22 December 2026' */
+  const rawDate  = req.body.date     ?? '';
+  const date     = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+    ? new Date(rawDate + 'T00:00:00+05:30').toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Kolkata' })
+    : rawDate;
   const time     = req.body.time     ?? '';
+  const className = req.body.className ?? '';
 
   const bookingDate = new Date().toLocaleDateString('en-IN', {
     day:   '2-digit',
@@ -95,6 +101,7 @@ module.exports = async function handler(req, res) {
   const isTrial       = plan === 'trial';
   const isHarish      = plan === 'harish-monthly';
   const isDayPass     = plan === 'day-pass';
+  const isClassSlot   = plan === 'class-slot';
 
   /* ── Train with Haristhenics — dedicated confirmation email ── */
   const harishCustomerEmail = {
@@ -139,13 +146,15 @@ module.exports = async function handler(req, res) {
         ? `Your Train with Haristhenics program is confirmed!`
         : isDayPass
           ? `Your Day Pass at Grip&Grab is confirmed!`
-          : `Welcome to Grip&Grab! Your membership is confirmed`,
+          : isClassSlot
+            ? `Your class at Grip&Grab is confirmed!`
+            : `Welcome to Grip&Grab! Your membership is confirmed`,
     html: `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>${isTrial ? 'Trial Class Confirmed' : isDayPass ? 'Day Pass Confirmed' : 'Membership Confirmed'} — Grip&amp;Grab</title>
+  <title>${isTrial ? 'Trial Class Confirmed' : isDayPass ? 'Day Pass Confirmed' : isClassSlot ? 'Class Booking Confirmed' : 'Membership Confirmed'} — Grip&amp;Grab</title>
 </head>
 <body style="margin:0;padding:0;background:#f4f4f4;font-family:'Helvetica Neue',Arial,sans-serif;">
 <table width="100%" cellspacing="0" cellpadding="0" style="background:#f4f4f4;padding:32px 16px;">
@@ -165,7 +174,7 @@ module.exports = async function handler(req, res) {
         <tr>
           <td style="background:#18181b;padding:20px 40px;text-align:center;border-bottom:1px solid #e5e5e5;">
             <span style="display:inline-block;background:#dcfce7;color:#15803d;font-size:13px;font-weight:600;padding:6px 16px;border-radius:99px;letter-spacing:0.3px;">
-              ✓ &nbsp;${isTrial ? 'Booking Confirmed' : isDayPass ? 'Day Pass Confirmed' : 'Membership Confirmed'}
+              ✓ &nbsp;${isTrial ? 'Booking Confirmed' : isDayPass ? 'Day Pass Confirmed' : isClassSlot ? 'Booking Confirmed' : 'Membership Confirmed'}
             </span>
           </td>
         </tr>
@@ -181,7 +190,9 @@ module.exports = async function handler(req, res) {
                   ? 'Your <strong>Train with Haristhenics</strong> program is now confirmed. Harish will personally call you within <strong>5-7 days</strong> to schedule your sessions.'
                   : isDayPass
                     ? `Your <strong>Day Pass</strong> at <strong>Grip&amp;Grab ${centerName}</strong> is confirmed. Walk in anytime during your chosen session on the booked date.`
-                    : `Your <strong>${planLabel}</strong> membership at <strong>Grip&amp;Grab</strong> is now active. Welcome to the family!`
+                    : isClassSlot
+                      ? `Your class <strong>${planLabel}</strong> at <strong>Grip&amp;Grab ${centerName}</strong> is booked. See you at the studio!`
+                      : `Your <strong>${planLabel}</strong> membership at <strong>Grip&amp;Grab</strong> is now active. Welcome to the family!`
               }
             </p>
           </td>
@@ -208,7 +219,15 @@ module.exports = async function handler(req, res) {
                 </td>
               </tr>
 
-              ${(isTrial || isDayPass) ? `
+              ${isClassSlot ? `
+              <!-- Class -->
+              <tr>
+                <td style="padding:16px 20px;border-bottom:1px solid #e5e5e5;">
+                  <p style="margin:0;font-size:11px;color:#888888;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;">Class</p>
+                  <p style="margin:4px 0 0;font-size:15px;color:#111111;font-weight:600;">${className || planLabel}</p>
+                </td>
+              </tr>` : ''}
+              ${(isTrial || isDayPass || isClassSlot) ? `
               <!-- Date -->
               <tr>
                 <td style="padding:16px 20px;border-bottom:1px solid #e5e5e5;">
@@ -234,7 +253,7 @@ module.exports = async function handler(req, res) {
               <!-- Joining Date -->
               <tr>
                 <td style="padding:16px 20px;border-bottom:1px solid #e5e5e5;">
-                  <p style="margin:0;font-size:11px;color:#888888;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;">Joining Date</p>
+                  <p style="margin:0;font-size:11px;color:#888888;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;">${isClassSlot ? 'Booked On' : 'Joining Date'}</p>
                   <p style="margin:4px 0 0;font-size:15px;color:#111111;font-weight:600;">${bookingDate}</p>
                 </td>
               </tr>
@@ -273,6 +292,20 @@ module.exports = async function handler(req, res) {
               </tr>
             </table>
           </td>
+        </tr>` : isClassSlot ? `
+        <!-- Class policy note -->
+        <tr>
+          <td style="padding:0 40px;">
+            <table width="100%" cellspacing="0" cellpadding="0" style="background:#fff1f1;border:1px solid #fecaca;border-radius:10px;margin-bottom:24px;">
+              <tr>
+                <td style="padding:16px 20px;">
+                  <p style="margin:0;font-size:13.5px;color:#991b1b;line-height:1.6;">
+                    <strong>⚠ Important:</strong> This booking is for <strong>${className || planLabel}</strong> on <strong>${date}</strong> at <strong>${time}</strong> only. It is non-refundable and non-cancellable. Please reach on time.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
         </tr>` : isDayPass ? `
         <!-- Day pass policy note -->
         <tr>
@@ -295,6 +328,8 @@ module.exports = async function handler(req, res) {
             <p style="margin:0;font-size:14px;color:#444444;line-height:1.7;">
               ${isTrial
                 ? 'See you at the gym! Carry this email as your booking reference.'
+                : isClassSlot
+                  ? 'See you at the studio! Carry this email as your booking reference. All classes are non-refundable and non-cancellable.'
                 : isHarish
                   ? 'Please be patient — Harish will personally reach out to you within 5-7 days to schedule your sessions and discuss your goals.'
                   : isDayPass
@@ -354,10 +389,10 @@ module.exports = async function handler(req, res) {
   const notifyEmail = {
     from:    'Grip&Grab Bookings <noreply@gripandgrab.com>',
     to:      [NOTIFY_EMAIL],
-    subject: `New ${plan === 'trial' ? 'Trial Booking' : plan === 'harish-monthly' ? 'Enrollment' : plan === 'day-pass' ? 'Day Pass Booking' : 'Membership'}: ${name} — ${planLabel}`,
+    subject: `New ${plan === 'trial' ? 'Trial Booking' : plan === 'harish-monthly' ? 'Enrollment' : plan === 'day-pass' ? 'Day Pass Booking' : plan === 'class-slot' ? 'Class Booking' : 'Membership'}: ${name} — ${planLabel}`,
     html: `
 <div style="font-family:monospace;padding:24px;background:#0a0a0a;color:#fff;max-width:480px;">
-  <h2 style="margin:0 0 16px;">New Membership Booking</h2>
+  <h2 style="margin:0 0 16px;">${plan === 'class-slot' ? 'New Class Booking' : plan === 'trial' ? 'New Trial Booking' : plan === 'day-pass' ? 'New Day Pass Booking' : plan === 'harish-monthly' ? 'New Enrollment' : 'New Membership Booking'}</h2>
   <table style="width:100%;border-collapse:collapse;font-size:14px;">
     <tr><td style="padding:8px 0;color:#aaa;">Name</td><td style="padding:8px 0;font-weight:bold;">${name}</td></tr>
     <tr><td style="padding:8px 0;color:#aaa;">Email</td><td style="padding:8px 0;">${email}</td></tr>
@@ -368,9 +403,10 @@ module.exports = async function handler(req, res) {
     <tr><td style="padding:8px 0;color:#aaa;">Payment ID</td><td style="padding:8px 0;font-size:12px;">${paymentId}</td></tr>
     <tr><td style="padding:8px 0;color:#aaa;">Order ID</td><td style="padding:8px 0;font-size:12px;">${orderId ?? '—'}</td></tr>
     ${(location || center) ? `<tr><td style="padding:8px 0;color:#aaa;">Center</td><td style="padding:8px 0;">${location || center}</td></tr>` : ''}
-    ${date ? `<tr><td style="padding:8px 0;color:#aaa;">Date</td><td style="padding:8px 0;">${date}</td></tr>` : ''}
+    ${plan === 'class-slot' && className ? `<tr><td style="padding:8px 0;color:#aaa;">Class</td><td style="padding:8px 0;font-weight:bold;">${className}</td></tr>` : ''}
+    ${date ? `<tr><td style="padding:8px 0;color:#aaa;">${plan === 'class-slot' ? 'Class Date' : 'Date'}</td><td style="padding:8px 0;">${date}</td></tr>` : ''}
     ${time ? `<tr><td style="padding:8px 0;color:#aaa;">Time</td><td style="padding:8px 0;">${time}</td></tr>` : ''}
-    <tr><td style="padding:8px 0;color:#aaa;">Date</td><td style="padding:8px 0;">${bookingDate}</td></tr>
+    <tr><td style="padding:8px 0;color:#aaa;">Booked On</td><td style="padding:8px 0;">${bookingDate}</td></tr>
   </table>
 </div>`,
   };

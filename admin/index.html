@@ -869,7 +869,7 @@ function renderEnrollments() {
     return `<tr>
       <td class="td-name">${esc(e.name||'—')}</td>
       <td class="td-phone">${esc(e.phone||'—')}</td>
-      <td><span class="program-pill">${esc(e.planLabel||e.plan||'—')}</span></td>
+      <td><span class="program-pill">${esc(e.planLabel||e.plan||'—')}</span>${e.plan==='class-slot'&&e.date?`<div style="font-size:11px;color:var(--muted);margin-top:4px">${esc(e.date)}${e.time?' · '+esc(e.time):''}</div>`:''}</td>
       <td style="font-size:11px;color:var(--muted)">${esc((e.center||'—').replace('Grip&Grab ',''))}</td>
       <td><span class="amount-pill">${esc(amt)}</span></td>
       <td class="td-time" style="font-size:11px;white-space:nowrap">${timeStr}</td>

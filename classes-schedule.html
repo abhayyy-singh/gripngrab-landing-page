@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classes &amp; Schedule — Grip&amp;Grab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="new-design/css/bambu-components.css">
+  <link rel="stylesheet" href="new-design/css/new-design.css">
+  <link rel="stylesheet" href="new-design/css/modals.css">
+  <link rel="stylesheet" href="new-design/css/pages.css">
+  <style>
+    :root { --accent:#fff; --gold:#fff; }
+    body.pg { padding-top: 110px; overflow-x: hidden; }
+    .cs-wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 80px; min-width: 0; }
+    .cs-hero { text-align: center; padding: 0 0 48px; }
+    .cs-eyebrow { font: 600 13px 'Poppins', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 10px; }
+    .cs-hero h1 { font-family: 'Bebas Neue', 'Poppins', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 8vw, 68px); line-height: .95; letter-spacing: .5px; color: #fff; }
+    .cs-hero p { max-width: 560px; margin: 14px auto 0; color: rgba(255,255,255,.7); font: 400 16px/1.6 'Poppins', sans-serif; }
+
+    .cs-section { margin: 0 0 56px; }
+    .cs-section-head { margin-bottom: 20px; }
+    .cs-section-head h2 { font: 700 26px 'Poppins', sans-serif; color: #fff; margin-bottom: 6px; }
+    .cs-section-head p { color: rgba(255,255,255,.6); font: 400 15px 'Poppins', sans-serif; }
+
+    /* Center + day tabs (same pill pattern, reused for both) */
+    .cs-tabs { display: flex; flex-wrap: wrap; background: #141414; border: 1px solid #262626; border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 16px; width: fit-content; max-width: 100%; }
+    .cs-tab { border: none; background: transparent; color: rgba(255,255,255,.6); font: 500 14px 'Poppins', sans-serif; padding: 9px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .cs-tab.is-on { background: #fff; color: #000; }
+
+    /* One day's slots — a simple stacked list, like Bambu's schedule panel */
+    .cs-day-panel { background: #141414; border: 1px solid #262626; border-radius: 16px; padding: 20px 22px; }
+    .cs-day-closed-note { color: rgba(255,255,255,.55); font: 400 15px 'Poppins', sans-serif; }
+    .cs-slot-row { display: flex; align-items: baseline; gap: 14px; padding: 10px 0; border-bottom: 1px solid #1f1f1f; }
+    .cs-slot-row:last-child { border-bottom: none; }
+    .cs-slot-time { flex: 0 0 auto; font: 600 14px 'Poppins', sans-serif; color: rgba(255,255,255,.55); min-width: 76px; }
+    .cs-slot-name { font: 500 15px 'Poppins', sans-serif; color: #fff; text-decoration: underline; text-underline-offset: 3px; background: none; border: none; cursor: pointer; padding: 0; text-align: left; }
+    .cs-note { margin-top: 14px; font: 400 13px 'Poppins', sans-serif; color: rgba(255,255,255,.45); }
+
+    /* Day tabs: all six days on one row */
+    #csDayTabs { display: grid; grid-template-columns: repeat(6, 1fr); width: 100%; border-radius: 999px; }
+    #csDayTabs .cs-tab { padding: 9px 0; text-align: center; min-width: 0; }
+
+    .cs-info-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+    @media (max-width: 767px) { .cs-info-row { grid-template-columns: 1fr; } }
+
+    /* tighter bottom of the page */
+    .cs-wrap { padding-bottom: 8px; }
+    html body .cs-wrap #faq.bh-section { padding-left: 0 !important; padding-right: 0 !important; }
+    .pg-footer { margin-top: 0; }
+    html body .pg-footer .bf-inner { padding-top: 24px !important; }
+    .cs-wrap .bh-close-wrap:last-child { padding-bottom: 0; margin-bottom: 0; }
+  </style>
+</head>
+<body class="pg">
+
+<!-- Hidden stubs: script.js expects these exact ids/classes on the homepage navbar/hero/footer.
+     They are not shown — this page uses its own .pg-nav / .pg-footer instead — but keeping them
+     here stops script.js's homepage-only startup code from throwing on this page. -->
+<div class="hero" style="display:none" aria-hidden="true"></div>
+<div class="footer" style="display:none" aria-hidden="true"></div>
+
+<nav class="navbar bn-nav" id="navbar">
+  <div class="bn-pill">
+    <a href="/" class="bn-logo bn-logo--m" aria-label="Grip&amp;Grab home"><img src="./images/g&g logo.png" alt="Grip&amp;Grab Logo"></a>
+    <div class="bn-side bn-side--left">
+      <a href="classes-schedule.html">Schedule</a>
+      <a href="new-design/#pricing">Membership</a>
+      <a href="new-design/#testimonials">Reviews</a>
+    </div>
+    <a href="/" class="bn-logo bn-logo--d" aria-label="Grip&amp;Grab home"><img src="./images/g&g logo.png" alt="Grip&amp;Grab Logo"></a>
+    <a href="/" class="bn-word">Grip&amp;Grab</a>
+    <div class="bn-side bn-side--right">
+      <a href="new-design/#how-it-works">About Us</a>
+      <a href="#" data-paid-trial-trigger>Trial Class</a>
+    </div>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/">Home</a>
+  <a href="new-design/#testimonials">Testimonials</a>
+  <a href="new-design/#pricing">Membership</a>
+  <a href="new-design/#how-it-works">About Us</a>
+  <a href="#" data-membership-trigger>Join Now</a>
+</div>
+
+<main class="cs-wrap">
+
+  <div class="cs-hero">
+    <div class="cs-eyebrow">Weekly Schedule</div>
+    <h1>Classes &amp; Memberships</h1>
+    <p>Fixed-schedule, coach-led classes at both centers, Monday to Saturday. Every session is personalized around your goals, injuries and fitness level, not 1-on-1 personal training.</p>
+    <div class="bh-btn-row" style="justify-content:center;margin-top:20px;">
+      <a class="bn-btn bn-btn--light" href="#schedule">Class schedule</a>
+      <a class="bn-btn bn-btn--outline" href="#pricing">See memberships</a>
+    </div>
+  </div>
+
+  <section class="cs-section" id="schedule">
+    <div class="cs-section-head">
+      <h2>Weekly Class Schedule</h2>
+      <p>Centers are open Monday to Saturday. Both Lajpat Nagar and Saket are closed on Sundays.</p>
+    </div>
+    <div class="cs-tabs" id="csCenterTabs"></div>
+    <div class="cs-tabs" id="csDayTabs"></div>
+    <div class="cs-day-panel" id="csDayPanel"></div>
+    <p class="cs-note">Tap a class to book it for &#8377;1,000.</p>
+    <div class="cs-info-row">
+      <div class="bh-note"><h3 class="bh-h4">Membership includes everything</h3><p class="bh-muted">With a membership you don't need to buy anything extra for any class.</p></div>
+      <div class="bh-note"><h3 class="bh-h4">Flat price per class</h3><p class="bh-muted">Every class is &#8377;1,000, whichever day or time you pick.</p></div>
+      <div class="bh-note"><h3 class="bh-h4">Not sure where to start?</h3><p class="bh-muted">Book a <a href="#pricing" class="bh-inline">Trial Class</a> and meet the coaches first.</p></div>
+    </div>
+  </section>
+
+  <section class="pr-sec" id="pricing" style="padding:0;">
+    <div class="pr-wrap" style="padding:0;">
+      <div class="pr-head">
+        <div class="pr-eyebrow">Memberships</div>
+        <h2 class="gg-h2">Choose Your Plan</h2>
+        <p class="gg-body">Flexible membership options designed to fit your fitness journey and budget.</p>
+      </div>
+
+      <div class="pr-callout">
+        <div class="pr-callout__icon">i</div>
+        <div>
+          <p class="pr-callout__title">One membership, two centers</p>
+          <p class="pr-callout__text">Every plan includes access to both <a href="https://maps.app.goo.gl/J3rfKoqepiDsr1QW9" target="_blank" rel="noopener">Lajpat Nagar</a> and <a href="https://maps.app.goo.gl/nZE5xFQWnohzjvSE6" target="_blank" rel="noopener">Saket</a>, subject to availability. Train at whichever suits your day.</p>
+        </div>
+      </div>
+
+      <div class="pr-plans">
+        <div class="pr-plan pr-plan--feature" id="prMember" data-sel="1m">
+          <div class="pr-tag">Core membership</div>
+          <h3 class="pr-name">Membership</h3>
+          <p class="pr-desc">Coach-led training at both centers: calisthenics, weights, mobility and rehab.</p>
+          <div class="pr-tabs" role="tablist" aria-label="Membership duration">
+            <button type="button" class="pr-tab" data-k="1m">Monthly</button>
+            <button type="button" class="pr-tab" data-k="3m">Quarterly</button>
+            <button type="button" class="pr-tab" data-k="6m">Half Yearly</button>
+            <button type="button" class="pr-tab" data-k="12m">Yearly</button>
+          </div>
+          <div class="pr-v pr-v--1m"><div class="pr-price">&#8377;12,000</div><div class="pr-per">Per month</div></div>
+          <div class="pr-v pr-v--3m"><div class="pr-price">&#8377;26,000</div><div class="pr-per">3 months. Save &#8377;10,000</div></div>
+          <div class="pr-v pr-v--6m"><div class="pr-price">&#8377;44,000</div><div class="pr-per">6 months. Save &#8377;28,000</div></div>
+          <div class="pr-v pr-v--12m"><div class="pr-price">&#8377;72,000</div><div class="pr-per">12 months. Save &#8377;72,000</div></div>
+          <div class="pr-list">
+            <div class="pr-li">&#10003; Coach-led sessions</div>
+            <div class="pr-li">&#10003; Personalized to your goals, not 1-on-1</div>
+            <div class="pr-li">&#10003; Lajpat Nagar and Saket access</div>
+            <div class="pr-li">&#10003; Flexible timings</div>
+          </div>
+          <p class="pr-note">Inclusive of all taxes</p>
+          <button type="button" class="pr-btn pr-btn--dark" data-membership-trigger>Join Now</button>
+        </div>
+
+        <div class="pr-plan">
+          <div class="pr-media" data-pr-video><video src="new-design/assets/video/kids.mp4" muted loop playsinline preload="metadata" poster="new-design/assets/photos/kids-poster.jpg"></video><button type="button" class="pr-media-btn" aria-label="Play video"></button></div>
+          <div class="pr-row"><h3 class="pr-name">Kids Fitness</h3><div class="pr-row-price">&#8377;6,000<span class="pr-row-per">/mo</span></div></div>
+          <p class="pr-desc"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Mon, Wed, Fri &middot; 4&ndash;6 PM &middot; inclusive of all taxes.</p>
+          <button type="button" class="pr-btn pr-btn--light" data-kids-trigger>Enrol your child</button>
+        </div>
+
+        <div class="pr-plan">
+          <div class="pr-media" data-pr-video><video src="new-design/assets/video/trial.mp4" muted loop playsinline preload="metadata" poster="new-design/assets/photos/trial-poster.jpg"></video><button type="button" class="pr-media-btn" aria-label="Play video"></button></div>
+          <div class="pr-row"><h3 class="pr-name">Trial Class</h3><div class="pr-row-price" id="prTrialPrice">&#8377;2,000</div></div>
+        <p class="pr-note">Inclusive of all taxes</p>
+          <p class="pr-desc">Meet the coaches, one session, before you commit.</p>
+          <button type="button" class="pr-btn pr-btn--light" data-paid-trial-trigger>Book trial class</button>
+        </div>
+
+        <div class="pr-plan">
+          <div class="pr-media" data-pr-video><video src="new-design/assets/video/daypass.mp4" muted loop playsinline preload="metadata" poster="new-design/assets/photos/daypass-poster.jpg"></video><button type="button" class="pr-media-btn" aria-label="Play video"></button></div>
+          <div class="pr-row"><h3 class="pr-name">Day Pass</h3><div class="pr-row-price">&#8377;1,000</div></div>
+        <p class="pr-note">Inclusive of all taxes</p>
+          <p class="pr-desc">Train solo, any day Monday to Saturday.</p>
+          <button type="button" class="pr-btn pr-btn--light" data-daypass-trigger>Get day pass</button>
+        </div>
+
+        <div class="pr-plan">
+          <div class="pr-media" data-pr-video><video src="new-design/assets/video/bookclass.mp4" muted loop playsinline preload="metadata" poster="new-design/assets/photos/bookclass-poster.jpg"></video><button type="button" class="pr-media-btn" aria-label="Play video"></button></div>
+          <div class="pr-row"><h3 class="pr-name">Book a Class</h3><div class="pr-row-price">&#8377;1,000</div></div>
+        <p class="pr-note">Inclusive of all taxes</p>
+          <p class="pr-desc">Cross-Fit, Calisthenics, Yoga &amp; more. Pick a day and a class.</p>
+          <button type="button" class="pr-btn pr-btn--light" data-class-schedule-trigger>Book a class</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var card = document.getElementById('prMember');
+        function sel(k) {
+          card.setAttribute('data-sel', k);
+          card.querySelectorAll('.pr-tab').forEach(function (t) {
+            t.classList.toggle('is-on', t.getAttribute('data-k') === k);
+            t.setAttribute('aria-selected', t.getAttribute('data-k') === k ? 'true' : 'false');
+          });
+        }
+        card.querySelectorAll('.pr-tab').forEach(function (t) {
+          t.addEventListener('click', function () { sel(t.getAttribute('data-k')); });
+        });
+        sel('1m');
+        var tries = 0, iv = setInterval(function () {
+          var p = window.GNG_PRICING && window.GNG_PRICING.trialAmountPaise;
+          if (p) { document.getElementById('prTrialPrice').textContent = '\u20B9' + (p / 100).toLocaleString('en-IN'); clearInterval(iv); }
+          if (++tries > 20) clearInterval(iv);
+        }, 500);
+      })();
+    </script>
+  </section>
+
+  <section class="bh-section bh-section-top" id="faq">
+    <div class="bh-section-head"><div class="bh-head-stack"><h2 class="gg-h2">Questions we get a lot</h2><p class="bh-muted">About classes, schedule and membership. Anything else, just call us.</p></div><a href="tel:+918076911812" class="bh-btn bh-btn-outline-dark has-call-icon"><svg class="call-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call us</a></div>
+    <div class="gg-faq-grid">
+      <div class="bh-note gg-faq-item"><button type="button" class="gg-faq-q"><h3 class="bh-h4">Do I need to book a fixed class in advance?</h3><span class="gg-faq-icon"></span></button><div class="gg-faq-a"><p class="bh-muted">Yes. Classes are limited by space, so book your slot from the schedule above before you show up. Members don't pay extra.</p></div></div>
+      <div class="bh-note gg-faq-item"><button type="button" class="gg-faq-q"><h3 class="bh-h4">What if my class isn't running on the day I want?</h3><span class="gg-faq-icon"></span></button><div class="gg-faq-a"><p class="bh-muted">You can book the same class on another day it runs, or just book a Trial Class and experience a regular session first.</p></div></div>
+      <div class="bh-note gg-faq-item"><button type="button" class="gg-faq-q"><h3 class="bh-h4">Does my membership include these classes?</h3><span class="gg-faq-icon"></span></button><div class="gg-faq-a"><p class="bh-muted">Yes. A membership includes all these classes. You don't need to pay anything extra.</p></div></div>
+      <div class="bh-note gg-faq-item"><button type="button" class="gg-faq-q"><h3 class="bh-h4">What is your membership pricing?</h3><span class="gg-faq-icon"></span></button><div class="gg-faq-a"><p class="bh-muted">See <a href="#pricing" class="bh-inline">Choose Your Plan</a> above for every option, all taxes included.</p></div></div>
+    </div>
+  </section>
+  <script>
+  (function () {
+    document.querySelectorAll('.gg-faq-item').forEach(function (item) {
+      item.querySelector('.gg-faq-q').addEventListener('click', function () {
+        var open = item.classList.contains('gg-faq-item--open');
+        document.querySelectorAll('.gg-faq-item--open').forEach(function (o) { o.classList.remove('gg-faq-item--open'); });
+        if (!open) item.classList.add('gg-faq-item--open');
+      });
+    });
+  })();
+  </script>
+
+  <section class="bh-close-wrap"><div class="bh-close"><img src="new-design/assets/photos/group.jpg" alt="Grip&amp;Grab community after a group class" style="object-position:center 55%" class="bh-close-img" loading="lazy"><div class="bh-close-shade"></div><div class="bh-close-copy">
+    <h2 class="bh-display">Ready to join us?</h2>
+    <p class="bh-close-text">Move better. Live stronger. Start with a trial class or pick your plan.</p>
+    <div class="bh-btn-row"><button type="button" class="bh-btn bh-btn-light" data-membership-trigger>Join Grip&amp;Grab</button><button type="button" class="bh-btn bh-btn-outline-light" data-paid-trial-trigger>Book trial class</button></div>
+  </div></div></section>
+
+</main>
+
+<footer class="bf-footer pg-footer"><div class="bf-inner">
+  <div class="bf-top">
+    <div class="bf-brand"><a href="/" class="bf-logo-link"><img src="./images/g&g logo.png" alt="Grip&amp;Grab" class="bf-logo"></a><p class="bf-tagline">Transforming lives through movement. Lajpat Nagar and Saket, Delhi.</p></div>
+    <div class="bf-ctas"><a href="new-design/#pricing" class="bf-btn-desktop">Membership</a><a href="tel:+918076911812" class="bf-btn bf-btn-outline has-call-icon"><svg class="call-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call us</a></div>
+  </div>
+  <div class="bf-bottom"><p class="bf-small">&copy; HS FutureWorld 2026. All Rights Reserved.</p><a href="terms.html" class="bf-small bf-link">Terms &amp; Conditions</a></div>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  (function () { if (typeof emailjs !== 'undefined') emailjs.init('wwGXMDT6ekGDIkKNg'); })();
+</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="new-design/js/rzp-fullscreen.js"></script>
+
+<script src="script.js"></script>
+<script src="./trial-paid.js"></script>
+<script src="./daypass.js"></script>
+<script src="new-design/js/class-schedule.js"></script>
+<script type="module" src="./notify-leads.js"></script>
+
+<script>
+  (function () {
+    var CENTERS = ['Lajpat Nagar', 'Saket'];
+    var DAY_LABELS = { monday: 'Monday', tuesday: 'Tuesday', wednesday: 'Wednesday', thursday: 'Thursday', friday: 'Friday', saturday: 'Saturday', sunday: 'Sunday' };
+    var DAY_ORDER = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    var TODAY_KEYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    var activeCenter = CENTERS[0];
+    var activeDay = TODAY_KEYS[new Date().getDay()];
+    if (activeDay === 'sunday') activeDay = 'monday';
+
+    function data() { return window.GNG_SCHEDULES; }
+
+    function renderCenterTabs() {
+      var wrap = document.getElementById('csCenterTabs');
+      wrap.innerHTML = '';
+      CENTERS.forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'cs-tab' + (c === activeCenter ? ' is-on' : ''); b.textContent = c;
+        b.addEventListener('click', function () { activeCenter = c; renderAll(); });
+        wrap.appendChild(b);
+      });
+    }
+
+    function renderDayTabs() {
+      var wrap = document.getElementById('csDayTabs');
+      wrap.innerHTML = '';
+      DAY_ORDER.forEach(function (key) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'cs-tab' + (key === activeDay ? ' is-on' : ''); b.textContent = DAY_LABELS[key].slice(0, 3);
+        b.addEventListener('click', function () { activeDay = key; renderDayTabs(); renderDayPanel(); });
+        wrap.appendChild(b);
+      });
+    }
+
+    function renderDayPanel() {
+      var d = data(); if (!d) return;
+      var slots = d.centers[activeCenter][activeDay] || [];
+      var panel = document.getElementById('csDayPanel');
+      if (!slots.length) { panel.innerHTML = '<p class="cs-day-closed-note">Closed at ' + activeCenter + ' today.</p>'; return; }
+      panel.innerHTML = slots.map(function (s) {
+        return '<div class="cs-slot-row"><span class="cs-slot-time">'+'<svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'+ s[0] + '</span>' +
+          '<button type="button" class="cs-slot-name" data-class-schedule-trigger data-cs-center="' + activeCenter + '" data-cs-day="' + activeDay + '" data-cs-time="' + s[0] + '" data-cs-name="' + s[1] + '">' + s[1] + '</button></div>';
+      }).join('');
+    }
+
+    function renderAll() { renderCenterTabs(); renderDayTabs(); renderDayPanel(); }
+
+    function init() {
+      if (!data()) { setTimeout(init, 50); return; }
+      renderAll();
+    }
+    init();
+  })();
+</script>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-pr-video]').forEach(function (wrap) {
+    var v = wrap.querySelector('video');
+    var btn = wrap.querySelector('.pr-media-btn');
+    if (!v || !btn) return;
+    var hideTimer = null;
+    function hideBtn() { if (!v.paused) wrap.classList.add('pr-media--idle'); }
+    function showBtn() { wrap.classList.remove('pr-media--idle'); clearTimeout(hideTimer); if (!v.paused) hideTimer = setTimeout(hideBtn, 2500); }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (v.paused) { v.play(); } else { v.pause(); }
+    });
+    /* while playing the button hides; a tap on the video brings it back for a moment */
+    wrap.addEventListener('click', function () { if (!v.paused && wrap.classList.contains('pr-media--idle')) showBtn(); });
+    v.addEventListener('play', function () { btn.classList.add('pr-media-btn--playing'); btn.setAttribute('aria-label', 'Pause video'); clearTimeout(hideTimer); hideTimer = setTimeout(hideBtn, 1200); });
+    v.addEventListener('pause', function () { btn.classList.remove('pr-media-btn--playing'); btn.setAttribute('aria-label', 'Play video'); wrap.classList.remove('pr-media--idle'); clearTimeout(hideTimer); });
+  });
+})();
+</script>
+</body>
+</html>
