@@ -200,7 +200,7 @@
   <nav class="navbar bn-nav" id="navbar">
     <div class="bn-pill">
       <!-- mobile: logo on the left -->
-      <a href="#home" class="bn-logo bn-logo--m" aria-label="Grip&Grab home"><img src="./images/g&g logo.png" alt="Grip&Grab Logo"></a>
+      <a href="#home" class="bn-logo bn-logo--m" aria-label="Grip&Grab home"><img src="new-design/assets/photos/logo-fist.png" alt="Grip&amp;Grab"></a>
       <!-- desktop: 3 links on the left -->
       <div class="bn-side bn-side--left">
         <a href="classes-schedule.html">Schedule</a>
@@ -208,7 +208,7 @@
         <a href="#testimonials" onclick="scrollToSection('testimonials')">Reviews</a>
       </div>
       <!-- desktop: logo in the centre -->
-      <a href="#home" class="bn-logo bn-logo--d" aria-label="Grip&Grab home"><img src="./images/g&g logo.png" alt="Grip&Grab Logo"></a>
+      <a href="#home" class="bn-logo bn-logo--d" aria-label="Grip&Grab home"><img src="new-design/assets/photos/logo-fist.png" alt="Grip&amp;Grab"></a>
       <!-- mobile: wordmark in the centre -->
       <a href="#home" class="bn-word">Grip&amp;Grab</a>
       <!-- desktop: links on the right -->
@@ -436,6 +436,7 @@
   function pause(tile) {
     var v = tile.querySelector('video.bh-tile-img');
     v.pause();
+    if (v.currentSrc) v.load(); /* back to the thumbnail */
     tile.classList.remove('bh-tile--playing');
   }
   var isTouch = window.matchMedia('(hover: none)').matches;
@@ -496,8 +497,7 @@
     <div class="pr-plans">
       <!-- Membership: duration tabs live inside the card -->
       <div class="pr-plan pr-plan--feature" id="prMember" data-sel="1m">
-        <div class="pr-tag">Core membership</div>
-        <h3 class="pr-name">Membership</h3>
+        <h3 class="pr-name">Core Membership</h3>
         <p class="pr-desc">Coach-led training at both centers: calisthenics, weights, mobility and rehab.</p>
         <div class="pr-tabs" role="tablist" aria-label="Membership duration">
           <button type="button" class="pr-tab" data-k="1m">Monthly</button>
@@ -545,10 +545,10 @@
 
       <div class="pr-plan">
         <div class="pr-media" data-pr-video><video src="new-design/assets/video/bookclass.mp4" muted loop playsinline preload="metadata" poster="new-design/assets/photos/bookclass-poster.jpg"></video><button type="button" class="pr-media-btn" aria-label="Play video"></button></div>
-        <div class="pr-row"><h3 class="pr-name">Book a Class</h3><div class="pr-row-price">&#8377;1,000</div></div>
+        <div class="pr-row"><h3 class="pr-name">Book a Session</h3><div class="pr-row-price">&#8377;1,000</div></div>
         <p class="pr-note">Inclusive of all taxes</p>
         <p class="pr-desc">Cross-Fit, Calisthenics, Yoga &amp; more. Pick a day and a class.</p>
-        <button type="button" class="pr-btn pr-btn--light" data-class-schedule-trigger>Book a class</button>
+        <button type="button" class="pr-btn pr-btn--light" data-class-schedule-trigger>Book a session</button>
         <a href="classes-schedule.html" class="bh-inline" style="display:block;text-align:center;margin-top:10px;font-size:14px;">See classes &amp; schedule</a>
       </div>
     </div>
@@ -696,9 +696,13 @@
     /* while playing the button hides; a tap on the video brings it back for a moment */
     wrap.addEventListener('click', function () { if (!v.paused && wrap.classList.contains('pr-media--idle')) showBtn(); });
     v.addEventListener('play', function () { btn.classList.add('pr-media-btn--playing'); btn.setAttribute('aria-label', 'Pause video'); clearTimeout(hideTimer); hideTimer = setTimeout(hideBtn, 1200); });
-    v.addEventListener('pause', function () { btn.classList.remove('pr-media-btn--playing'); btn.setAttribute('aria-label', 'Play video'); wrap.classList.remove('pr-media--idle'); clearTimeout(hideTimer); });
+    v.addEventListener('pause', function () { btn.classList.remove('pr-media-btn--playing'); btn.setAttribute('aria-label', 'Play video'); wrap.classList.remove('pr-media--idle'); clearTimeout(hideTimer); v.load(); /* back to the thumbnail */ });
   });
 })();
+/* Review videos: pausing brings the thumbnail back */
+document.querySelectorAll('video.gg-quote-video').forEach(function (v) {
+  v.addEventListener('pause', function () { if (!v.ended && !v.seeking) v.load(); });
+});
 /* Experience tiles (phone only): real text truncation, "Read more"/"Read less" sits right after the text */
 (function () {
   var LIMIT = 34;

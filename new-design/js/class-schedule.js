@@ -85,12 +85,12 @@
     const wrap = document.createElement('div');
     wrap.innerHTML = `
     <div class="cs-overlay" id="csOverlay" style="display:none;">
-      <div class="cs-modal" role="dialog" aria-modal="true" aria-label="Book a class">
+      <div class="cs-modal" role="dialog" aria-modal="true" aria-label="Book a session">
         <button class="cs-close" id="csClose" type="button" aria-label="Close">&times;</button>
 
         <!-- STEP 1: Center -->
         <div id="csStepCenter">
-          <h3 class="cs-title" id="csCenterTitle">Book a Class</h3>
+          <h3 class="cs-title" id="csCenterTitle">Book a Session</h3>
           <p class="cs-sub">Fixed-schedule classes. &#8377;1,000 per class, inclusive of all taxes.</p>
           <div class="cs-center-cards">
             <div class="cs-center-card" data-center="Lajpat Nagar" tabindex="0" role="button"><svg class="cs-pin" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Grip&amp;Grab Lajpat Nagar</div>

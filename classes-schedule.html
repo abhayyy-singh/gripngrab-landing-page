@@ -65,13 +65,13 @@
 
 <nav class="navbar bn-nav" id="navbar">
   <div class="bn-pill">
-    <a href="/" class="bn-logo bn-logo--m" aria-label="Grip&amp;Grab home"><img src="./images/g&g logo.png" alt="Grip&amp;Grab Logo"></a>
+    <a href="/" class="bn-logo bn-logo--m" aria-label="Grip&amp;Grab home"><img src="new-design/assets/photos/logo-fist.png" alt="Grip&amp;Grab"></a>
     <div class="bn-side bn-side--left">
       <a href="classes-schedule.html">Schedule</a>
       <a href="new-design/#pricing">Membership</a>
       <a href="new-design/#testimonials">Reviews</a>
     </div>
-    <a href="/" class="bn-logo bn-logo--d" aria-label="Grip&amp;Grab home"><img src="./images/g&g logo.png" alt="Grip&amp;Grab Logo"></a>
+    <a href="/" class="bn-logo bn-logo--d" aria-label="Grip&amp;Grab home"><img src="new-design/assets/photos/logo-fist.png" alt="Grip&amp;Grab"></a>
     <a href="/" class="bn-word">Grip&amp;Grab</a>
     <div class="bn-side bn-side--right">
       <a href="new-design/#how-it-works">About Us</a>
@@ -135,8 +135,7 @@
 
       <div class="pr-plans">
         <div class="pr-plan pr-plan--feature" id="prMember" data-sel="1m">
-          <div class="pr-tag">Core membership</div>
-          <h3 class="pr-name">Membership</h3>
+          <h3 class="pr-name">Core Membership</h3>
           <p class="pr-desc">Coach-led training at both centers: calisthenics, weights, mobility and rehab.</p>
           <div class="pr-tabs" role="tablist" aria-label="Membership duration">
             <button type="button" class="pr-tab" data-k="1m">Monthly</button>
@@ -183,10 +182,10 @@
 
         <div class="pr-plan">
           <div class="pr-media" data-pr-video><video src="new-design/assets/video/bookclass.mp4" muted loop playsinline preload="metadata" poster="new-design/assets/photos/bookclass-poster.jpg"></video><button type="button" class="pr-media-btn" aria-label="Play video"></button></div>
-          <div class="pr-row"><h3 class="pr-name">Book a Class</h3><div class="pr-row-price">&#8377;1,000</div></div>
+          <div class="pr-row"><h3 class="pr-name">Book a Session</h3><div class="pr-row-price">&#8377;1,000</div></div>
         <p class="pr-note">Inclusive of all taxes</p>
           <p class="pr-desc">Cross-Fit, Calisthenics, Yoga &amp; more. Pick a day and a class.</p>
-          <button type="button" class="pr-btn pr-btn--light" data-class-schedule-trigger>Book a class</button>
+          <button type="button" class="pr-btn pr-btn--light" data-class-schedule-trigger>Book a session</button>
         </div>
       </div>
     </div>
@@ -334,7 +333,7 @@
     /* while playing the button hides; a tap on the video brings it back for a moment */
     wrap.addEventListener('click', function () { if (!v.paused && wrap.classList.contains('pr-media--idle')) showBtn(); });
     v.addEventListener('play', function () { btn.classList.add('pr-media-btn--playing'); btn.setAttribute('aria-label', 'Pause video'); clearTimeout(hideTimer); hideTimer = setTimeout(hideBtn, 1200); });
-    v.addEventListener('pause', function () { btn.classList.remove('pr-media-btn--playing'); btn.setAttribute('aria-label', 'Play video'); wrap.classList.remove('pr-media--idle'); clearTimeout(hideTimer); });
+    v.addEventListener('pause', function () { btn.classList.remove('pr-media-btn--playing'); btn.setAttribute('aria-label', 'Play video'); wrap.classList.remove('pr-media--idle'); clearTimeout(hideTimer); v.load(); /* back to the thumbnail */ });
   });
 })();
 </script>
