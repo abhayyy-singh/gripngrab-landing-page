@@ -108,8 +108,9 @@
 
         <!-- STEP 3: Classes for that day -->
         <div id="csStepClasses" style="display:none;">
-          <button class="cs-back-link" id="csBackFromClasses" type="button">&larr; Change date</button>
+          <button class="cs-back-link" id="csBackFromClasses" type="button">&larr; Change center</button>
           <h3 class="cs-title" id="csClassesTitle">Classes</h3>
+          <div class="cs-date-row cs-date-row--strip" id="csDateRowTop"></div>
           <div class="cs-class-list" id="csClassList"></div>
           <p class="cs-closed-note" id="csClosedNote" style="display:none;">Closed on this day. Pick another date.</p>
         </div>
@@ -165,6 +166,10 @@
       .cs-class-card .t{font-size:13px;color:rgba(255,255,255,0.55);}
       .cs-class-card .n{font-size:15px;font-weight:600;}
       .cs-class-card .p{font-size:13px;color:rgba(255,255,255,0.7);white-space:nowrap;}
+      .cs-date-row--strip{margin:4px 0 14px;}
+      .cs-skel{height:62px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,0.05) 25%,rgba(255,255,255,0.12) 50%,rgba(255,255,255,0.05) 75%);background-size:200% 100%;animation:csShim 1s linear infinite;}
+      @keyframes csShim{to{background-position:-200% 0;}}
+      @media(prefers-reduced-motion:reduce){.cs-skel{animation:none;}}
       .cs-closed-note{font-size:13px;color:rgba(255,255,255,0.6);text-align:center;padding:20px 0;}
       .cs-group{margin-bottom:14px;}
       .cs-group label{display:block;font-size:12px;color:rgba(255,255,255,0.55);margin-bottom:6px;}
@@ -254,7 +259,7 @@
     });
 
     document.getElementById('csBackFromDate').addEventListener('click', function () { showStep('center'); });
-    document.getElementById('csBackFromClasses').addEventListener('click', function () { showStep('date'); });
+    document.getElementById('csBackFromClasses').addEventListener('click', function () { showStep('center'); });
     document.getElementById('csBackFromForm').addEventListener('click', function () { if (directMode) close(); else showStep('classes'); });
 
     document.getElementById('csForm').addEventListener('submit', onSubmit);
@@ -271,8 +276,9 @@
     showStep('date');
   }
 
-  function renderDates() {
-    const row = document.getElementById('csDateRow');
+  function renderDates() { buildDateRow(document.getElementById('csDateRow')); }
+
+  function buildDateRow(row) {
     row.innerHTML = '';
     const today = new Date();
     for (let i = 0; i < 10; i++) {
@@ -283,25 +289,33 @@
       const closed = schedule.length === 0;
       const key = localKey(d);
       const pill = document.createElement('div');
-      pill.className = 'cs-date-pill' + (closed ? ' cs-date-pill--closed' : '');
+      pill.className = 'cs-date-pill' + (closed ? ' cs-date-pill--closed' : '') + (key === selectedDateKey ? ' cs-date-pill--selected' : '');
       pill.innerHTML = '<span class="d">' + d.toLocaleDateString('en-IN', { weekday: 'short' }) + '</span><span class="n">' + d.getDate() + '</span>';
       pill.dataset.key = key;
       pill.dataset.dayKey = dayKey;
       if (!closed) {
-        pill.addEventListener('click', function () { onDateSelect(key, dayKey, pill); });
+        pill.addEventListener('click', function () { onDateSelect(key, dayKey); });
       }
       row.appendChild(pill);
     }
   }
 
-  function onDateSelect(key, dayKey, pillEl) {
+  let skelTimer = null;
+  function onDateSelect(key, dayKey) {
     selectedDateKey = key;
-    document.querySelectorAll('.cs-date-pill').forEach(function (p) { p.classList.remove('cs-date-pill--selected'); });
-    pillEl.classList.add('cs-date-pill--selected');
     document.getElementById('csClassesTitle').textContent =
       dayKey.charAt(0).toUpperCase() + dayKey.slice(1) + ' — ' + selectedCenter;
-    renderClasses(dayKey);
+    const top = document.getElementById('csDateRowTop');
+    buildDateRow(top);
+    const sel = top.querySelector('.cs-date-pill--selected');
+    if (sel && sel.scrollIntoView) sel.scrollIntoView({ inline: 'center', block: 'nearest' });
     showStep('classes');
+    // quick skeleton while the new day's classes appear
+    const list = document.getElementById('csClassList');
+    document.getElementById('csClosedNote').style.display = 'none';
+    list.innerHTML = '<div class="cs-skel"></div><div class="cs-skel"></div><div class="cs-skel"></div>';
+    clearTimeout(skelTimer);
+    skelTimer = setTimeout(function () { renderClasses(dayKey); }, 250);
   }
 
   function renderClasses(dayKey) {
